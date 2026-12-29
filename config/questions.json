@@ -1,0 +1,7 @@
+[
+  { "id": "newlywed", "label": "신혼부부", "genrank": "realestate-best-general-2", "text": "신혼부부가 살기 좋은 동네 어디야?", "pick": "newlywed" },
+  { "id": "buy", "label": "내 집 마련", "genrank": "areas-offer-value-homebuyers-ko", "text": "내 집 마련에 가성비 좋은 지역은?", "pick": "all" },
+  { "id": "family", "label": "가족", "genrank": "places-live-families-ko", "text": "가족이 살기 가장 좋은 동네는?", "pick": "all" },
+  { "id": "best", "label": "살기 좋은 곳", "genrank": "neighborhoods-live-ko", "text": "가장 살기 좋은 동네는 어디인가?", "pick": "all" },
+  { "id": "first", "label": "첫 자취", "genrank": "realestate-best-general", "text": "사회초년생이 자취하기 좋은 동네 추천해 줘", "pick": "youth" }
+]

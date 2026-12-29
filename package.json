@@ -1,0 +1,15 @@
+{
+  "name": "banner-town",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI가 말한 동네에 지금 접수하는 청약이 있는지 보여 주는 웹",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "fetch": "node src/fetch.mjs",
+    "build": "node src/build.mjs",
+    "og": "node src/og.mjs",
+    "start": "node src/serve.mjs",
+    "test": "node --test"
+  }
+}

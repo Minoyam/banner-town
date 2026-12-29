@@ -1,0 +1,9 @@
+// 달력 파일(일정 하나 또는 동네 구독용). 특별공급, 1순위처럼 접수일이 갈리면 단계마다 일정을 따로 만든다. 이미 접수가 시작됐으면 마감일에 넣는다.
+const day = (s) => s.replace(/-/g, '');
+const next = (s) => { const t = new Date(`${s}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + 1); return day(t.toISOString().slice(0, 10)); };
+const text = (s) => String(s).replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n');
+const size = (c) => new TextEncoder().encode(c).length;
+const fold = (l) => { let out = '', n = 0; for (const c of l) { if (n + size(c) > 74) { out += '\r\n '; n = 1; } out += c; n += size(c); } return out; };
+const act = (s) => s.label === '접수' ? '접수' : `${s.label} 접수`;
+const events = (v, today) => v.stages.filter((s) => s.end >= today).map((s) => (s.start <= today && s.start < s.end ? { key: `${s.start}-${s.end}`, from: s.end, end: s.end, what: `${act(s)} 마감` } : { key: `${s.start}-${s.end}`, from: s.start, end: s.end, what: act(s) })).flatMap((s) => ['BEGIN:VEVENT', `UID:${s.key}-${v.id.replace(/[^A-Za-z0-9]+/g, '-')}@banner-town.invalid`, `DTSTAMP:${day(today)}T000000Z`, `DTSTART;VALUE=DATE:${day(s.from)}`, `DTEND;VALUE=DATE:${next(s.end)}`, `SUMMARY:${text(`${v.name} ${s.what}`)}`, `LOCATION:${text(v.spot)}`, `DESCRIPTION:${text(`자격과 접수일은 공고문에서 확인하세요. ${v.url}`)}`, `URL:${v.url}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:청약 접수', 'TRIGGER:-PT4H', 'END:VALARM', 'END:VEVENT']);
+export const ics = (list, today, name) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//banner-town//KO', 'CALSCALE:GREGORIAN', ...(name ? ['METHOD:PUBLISH', `X-WR-CALNAME:${text(name)}`, 'X-WR-TIMEZONE:Asia/Seoul', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H', 'BEGIN:VTIMEZONE', 'TZID:Asia/Seoul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:KST', 'END:STANDARD', 'END:VTIMEZONE'] : []), ...list.flatMap((v) => events(v, today)), 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
