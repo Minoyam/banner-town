@@ -2,42 +2,49 @@
  "week": "2026-12-27",
  "readAt": "2026-12-30",
  "how": "api",
- "format": 2,
+ "format": 3,
  "questions": {
   "realestate-best-general-2": {
    "week": "2026-12-27",
    "trials": 24,
    "answers": 6,
+   "talk": 1,
    "dated": 0,
    "ai": [
     {
      "name": "Claude Haiku 5.5",
      "trials": 4,
+     "talk": 1,
      "dated": 0
     },
     {
      "name": "Gemini 3.5 Flash-Lite",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "GPT-6 Luna",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Google AI Overviews",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Tab",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Briefing",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     }
    ],
@@ -308,36 +315,43 @@
    "week": "2026-12-27",
    "trials": 24,
    "answers": 6,
+   "talk": 1,
    "dated": 0,
    "ai": [
     {
      "name": "Claude Haiku 5.5",
      "trials": 4,
+     "talk": 1,
      "dated": 0
     },
     {
      "name": "Gemini 3.5 Flash-Lite",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "GPT-6 Luna",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Google AI Overviews",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Tab",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Briefing",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     }
    ],
@@ -608,36 +622,43 @@
    "week": "2026-12-27",
    "trials": 24,
    "answers": 6,
+   "talk": 0,
    "dated": 0,
    "ai": [
     {
      "name": "Claude Haiku 5.5",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Gemini 3.5 Flash-Lite",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "GPT-6 Luna",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Google AI Overviews",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Tab",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Briefing",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     }
    ],
@@ -908,36 +929,43 @@
    "week": "2026-12-27",
    "trials": 24,
    "answers": 6,
+   "talk": 0,
    "dated": 0,
    "ai": [
     {
      "name": "Claude Haiku 5.5",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Gemini 3.5 Flash-Lite",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "GPT-6 Luna",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Google AI Overviews",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Tab",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Briefing",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     }
    ],
@@ -1208,36 +1236,43 @@
    "week": "2026-12-27",
    "trials": 24,
    "answers": 6,
+   "talk": 0,
    "dated": 0,
    "ai": [
     {
      "name": "Claude Haiku 5.5",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Gemini 3.5 Flash-Lite",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "GPT-6 Luna",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Google AI Overviews",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Tab",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     },
     {
      "name": "Naver AI Briefing",
      "trials": 4,
+     "talk": 0,
      "dated": 0
     }
    ],

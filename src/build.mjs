@@ -29,10 +29,10 @@ const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; retur
 export const home = (data, qi, path) => {
   const q = data.questions[qi], ai = Math.max(0, q.areas.findIndex(({ page: p }) => data.areas[p].items.length)), list = view.towers(data, q), found = view.facts(data);
   const has = list.filter((v) => v.area.items.length).map((v) => v.area.name), all = list.map((v) => v.area.name).join(', ');
-  return page({ path, id: path ? `q-${q.id}` : 'home', data: { ...data, dropped: undefined }, attrs: ` data-q="${q.id}"`,
+  return page({ path, id: path ? `q-${q.id}` : 'home', data: { ...data, dropped: undefined, open: undefined, heard: undefined }, attrs: ` data-q="${q.id}"`,
     title: path ? view.questionTitle(data, q) : `${NAME}: AI가 말한 그 동네, 지금 청약 있나요?`,
     desc: !path ? `AI 답 ${found.answers}개 중 청약 접수일을 알려 준 답은 ${found.dated}개였습니다. AI가 많이 말한 동네 ${found.places.length}곳에 지금 남은 청약과 접수일을 보여 줍니다. ${view.md(data.checked)} 확인.` : `${q.text} AI 답에 많이 나온 ${all} 가운데 ${has.length ? `${has.join(', ')}에 청약이 남아 있습니다` : '지금 청약이 남은 곳은 찾지 못했습니다'}. 서울·경기·인천의 남은 청약 ${q.near.length}건도 보여 줍니다. ${view.md(data.checked)} 확인.`,
-    body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><h1>AI가 말한 그 동네,<br>지금 청약 있나요?</h1><nav class="ask" id="ask" aria-label="AI에게 물은 질문 고르기">${view.askButtons(data, qi, root)}</nav><p class="q" id="q">${view.question(data, q)}</p></div><div class="pic" id="pic">${view.picture(list)}</div></div></section>
+    body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><p class="today" id="today">${view.todayLine(data, root)}</p><h1>AI가 말한 그 동네,<br>지금 청약 있나요?</h1><nav class="ask" id="ask" aria-label="AI에게 물은 질문 고르기">${view.askButtons(data, qi, root)}</nav><p class="q" id="q">${view.question(data, q)}</p></div><div class="pic" id="pic">${view.picture(list)}</div></div></section>
 <section class="road pad"><div class="in"><nav class="names" id="names" aria-label="동네 고르기">${view.names(data, q, ai, root)}</nav><div class="cites" id="cites">${view.cites(data, q)}</div></div></section>
 <section class="answer pad"><div class="in"><p class="live" id="live" role="status"></p><div id="mine">${view.answer(data, data.areas[q.areas[ai].page], root)}</div></div></section>
 <section class="night pad" id="dark"><div class="in" id="night">${view.dark(data, root)}</div></section>
@@ -42,7 +42,7 @@ export const home = (data, qi, path) => {
 export const areaPage = (data, a) => {
   const path = `area/${a.page}/`, feed = `${site}/area/${a.page}.ics`, n = view.most(a), last = a.past[0];
   const said = a.asked.map((v) => ({ ...v, q: data.questions.find((q) => q.id === v.q) })).sort((x, y) => y.n - x.n), top = said[0]?.q;
-  return page({ path, id: `area-${a.page}`, data: { checked: data.checked, week: data.week, since: data.since, failed: data.failed, questions: [], areas: { [a.page]: a } }, attrs: ' class="solo"',
+  return page({ path, id: `area-${a.page}`, data: { checked: data.checked, readAt: data.readAt, week: data.week, since: data.since, failed: data.failed, questions: [], areas: { [a.page]: a } }, attrs: ' class="solo"',
     title: `${view.areaTitle(a)} | ${NAME}`,
     desc: `${a.items.length ? `${a.name}에 남은 청약: ${a.items.map((v) => `${v.name} ${view.range(v.stages[0])}`).join(', ')}.` : `${a.name}에 지금 남은 청약을 찾지 못했습니다.${last ? ` 마지막 접수는 ${last.end.slice(0, 4)}년 ${view.md(last.end)}에 끝난 ${last.name}입니다.` : ''}`} 새 청약은 달력으로 받을 수 있습니다. ${view.md(data.checked)} 확인.`,
     body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><h1>${esc(a.name)},<br>지금 청약 있나요?</h1><p class="q"><span class="src"><span>${top ? `최근 4주 답 ${top.trials}개 중 ${n}개에 나온 동네` : '최근 4주 답에 많이 나온 동네에서는 빠짐'}</span><a href="${view.GENRANK}/${a.slug ? `e/${encodeURIComponent(a.slug)}` : 'c/places-realestate'}" target="_blank" rel="noopener">${view.week(top || data)}</a></span></p></div><div class="pic" id="pic">${view.picture(view.alone(a))}</div></div></section>
@@ -64,6 +64,15 @@ export const hangPage = (data) => {
 <section class="answer pad"><div class="in"><ul id="about">${v ? view.row(v, data.today, root, false) : ''}</ul><p class="go"><a href="${root}q/${found.all.id}/#near">남은 청약 ${found.near}건에서 다른 청약 고르기</a></p></div></section></main>
 <footer class="note pad"><div class="in">${view.footer(data)}</div></footer>` });
 };
+// 내 AI 답 넣기: 붙여 넣은 글에서 동네를 찾아 현수막을 건다. 글은 브라우저 안에서만 읽는다
+export const minePage = (data) => page({ path: 'mine/', id: 'mine', script: 'mine', attrs: ' class="hang"', title: `내 AI 답 넣기 | ${NAME}`,
+  desc: `ChatGPT나 다른 AI에게 받은 답을 붙여 넣으면, 그 답에 나온 서울·경기·인천 동네에 지금 남은 청약과 접수일을 찾아 현수막으로 겁니다. ${view.md(data.checked)} 확인.`,
+  body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><h1 id="title">내 AI 답에도<br>현수막이 걸릴까?</h1><p class="live" id="live" role="status"></p><noscript><p class="live">붙여 넣기는 자바스크립트를 켜야 쓸 수 있습니다.</p></noscript>
+<form id="write" hidden><label for="text">AI에게 받은 답이나 동네 이름</label><textarea id="text" rows="4" placeholder="여기에 붙여 넣으세요"></textarea><p class="ready"><button type="button" id="paste">붙여넣기</button><button type="button" id="sample">예시 넣기</button></p><button class="send">현수막 걸기</button><p class="tip">글은 이 기기 안에서만 읽습니다.</p></form>
+<div id="done" hidden><p class="q" id="note"></p><p class="ready"><button class="send" type="button" id="keep">내 동네로 기억하기</button><button type="button" id="again">다른 답 넣기</button></p><p class="live" id="kept" role="status"></p></div></div><div class="pic wide" id="pic">${view.picture(['?', '?', '?'].map((name) => ({ area: { name, items: [], past: [] }, n: 0 })))}</div></div></section>
+<section class="road pad"><div class="in"><ul class="chips" id="chips"></ul></div></section>
+<section class="open pad"><div class="in" id="list">${view.board(view.listTitle(data.questions.find((q) => q.pick === 'all')), data.questions.find((q) => q.pick === 'all').near, data.today, root)}</div></section></main>
+<footer class="note pad"><div class="in">${view.footer(data)}</div></footer>` });
 const ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#f0653a" d="M0 0h32v32H0z"/><path fill="#fbf6ea" d="M8 5h16v27H8z"/><path fill="#1d2240" d="M8 5h16v2H8z"/><path fill="#ffd51f" stroke="#1d2240" d="M6 12h20v9H6z"/></svg>\n';
 
 export const load = () => { const data = model({ genrank: read('data/genrank.json'), notices: read('data/notices.json'), questions: read('config/questions.json'), areas: read('config/areas.json') }); return { ...data, today: data.checked }; };
@@ -76,6 +85,7 @@ export const build = () => {
   for (const a of Object.values(data.areas)) { pages[`area/${a.page}/index.html`] = areaPage(data, a); write(`area/${a.page}.ics`, ics(a.items, data.checked, `${a.name} 청약`)); }
   for (const v of [...Object.values(data.areas).flatMap((a) => a.items), ...data.questions.flatMap((q) => q.near)]) write(view.icsPath(v), ics([v], data.checked));
   pages['hang/index.html'] = hangPage(data);
+  pages['mine/index.html'] = minePage(data);
   write('data.json', JSON.stringify({ ...data, dropped: undefined }));
   pages['404.html'] = page({ path: '404.html', id: 'home', index: false, title: `없는 주소 | ${NAME}`, desc: '찾는 화면이 없습니다.', body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><h1>여기엔 동네가<br>없습니다</h1><p class="q"><a href="${root}">AI가 말한 동네 보러 가기</a></p></div></div></section></main>` });
   for (const [p, v] of Object.entries(pages)) write(p, v);

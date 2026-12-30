@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { saysDate, summarize, readGenrank, FORMAT } from '../src/genrank.mjs';
 import { normalize } from '../src/notices.mjs';
 import { remember, model, rule, areaNotices } from '../src/model.mjs';
-import { most, freshen, areaNow, areaPast, areaTitle, picture, facts, dark, towers, stage, sample } from '../src/web/view.js';
+import { most, freshen, areaNow, areaPast, areaTitle, picture, facts, dark, towers, stage, sample, board } from '../src/web/view.js';
+import { findPlaces } from '../src/web/places.js';
+import { match } from '../src/web/my.js';
 import { ics } from '../src/ics.mjs';
 import fs from 'node:fs';
 
@@ -24,7 +26,7 @@ const result = (slug, o = {}) => ({
   entities: [{ id: 'n', slug: '노원구', name: '노원구' }, { id: 'd', slug: '도봉구', name: '도봉구' }], ...o });
 test('답에 나온 횟수를 더하고, 같으면 앞에 나온 동네를 먼저 둔다', () => {
   assert.deepEqual(summarize(result('q', { models: [{ model_id: 'a', name: 'a' }, { model_id: 'b', name: 'b' }, { model_id: 'c', name: '셋째 AI' }] })), { week: '2027-01-03', trials: 8, answers: 2, dated: 1,
-    ai: [{ name: 'a', trials: 4, dated: 1 }, { name: 'b', trials: 4, dated: 0 }, { name: '셋째 AI', trials: 0, dated: null }],
+    talk: 1, ai: [{ name: 'a', trials: 4, talk: 1, dated: 1 }, { name: 'b', trials: 4, talk: 0, dated: 0 }, { name: '셋째 AI', trials: 0, talk: null, dated: null }],
     areas: [['도봉구', '도봉구', 4, [4, 0, 0]], ['노원구', '노원구', 4, [3, 1, 0]]] });
 });
 const api = (week, results = [result('q')], missing = []) => { const seen = []; const call = async (url) => { seen.push(url); return { ok: true, json: async () => url.includes('/runs') ? { runs: [{ week_start: week, status: 'completed', scope: 'national' }, { week_start: '2027-01-10', status: 'running', scope: 'national' }] } : { results, missing } }; }; return { seen, call }; };
@@ -150,4 +152,26 @@ test('찾은 사실은 연 날짜에 맞게 다시 센다', () => {
 });
 test('보내는 현수막의 문구는 글자로만 넣는다', () => {
   const m = lit(), svg = stage(sample(m), '<img src=x onerror=1>'); assert.ok(!svg.includes('<img')); assert.match(svg, /&lt;img/); assert.match(svg, /노원구 상계동/);
+});
+
+// 내 AI 답 넣기
+const found = (s) => findPlaces(s).map((p) => p.name);
+test('붙여 넣은 글에서 서울·경기·인천 동네를 찾는다', () => {
+  assert.deepEqual(found('1. **노원구** 상계동은 전세가 저렴하고, 2. 수원 영통과 분당도 좋습니다.'), ['상계동', '영통', '분당']);
+  assert.deepEqual(found('하남 미사·광명 철산, 고양시 덕양구'), ['미사', '철산', '덕양구']);
+  assert.deepEqual(found('경기 광주시, 남양주시와 양주시, 서울 중구'), ['경기 광주시', '남양주시', '양주시', '서울 중구']);
+});
+test('동네가 아닌 말과 출퇴근하는 곳은 찾지 않는다', () => {
+  assert.deepEqual(found('고양이와 공주, 이천만 원, 1분당 3회, 부산 해운대구'), []);
+  assert.deepEqual(found('강남까지 30분, 여의도 출퇴근이 편한 금천구'), ['금천구']);
+  assert.deepEqual(found('직장이 시청, 을지로, 강남, 여의도 등이라면 도봉구'), ['도봉구']);
+});
+test('찾은 동네의 청약만 고르고, 이름이 비슷한 다른 동네는 섞지 않는다', () => {
+  const at = (id, s) => ({ id, at: s }), open = [at(1, '경기도 양주시 덕계동'), at(2, '경기도 남양주시 다산동'), at(3, '서울특별시 노원구 공릉동'), at(4, '인천광역시 서구 당하동')];
+  assert.deepEqual(match(['양주시'], open).map((v) => v.id), [1]); assert.deepEqual(match(['남양주시', '노원구'], open).map((v) => v.id), [2, 3]); assert.deepEqual(match(['인천 서구'], open).map((v) => v.id), [4]);
+});
+test('게시대는 접수 중이면 노랑, 오늘 끝나면 오늘 마감, 새 공고는 새로를 단다', () => {
+  const v = { id: 'x', name: '이름', spot: '경기 수원시 권선구 당수동', kind: '임대', source: 'LH', url: 'https://example.com', on: '2027-01-04', start: '2027-01-03', end: '2027-01-05', stages: [{ label: '접수', start: '2027-01-03', end: '2027-01-05' }] };
+  const last = board('t', [v], '2027-01-05', '/'); assert.match(last, /class="bn now"/); assert.match(last, /수원시 당수동/); assert.match(last, /오늘 마감<\/strong>/); assert.match(last, /<em>새로<\/em>/);
+  const early = board('t', [{ ...v, on: '2026-12-20' }], '2027-01-01', '/'); assert.ok(!/class="bn now"/.test(early)); assert.ok(!early.includes('<em>')); assert.match(early, /1월 3–5일/);
 });

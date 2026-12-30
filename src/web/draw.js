@@ -2,7 +2,7 @@
 import { esc, short, state } from './text.js';
 
 const BASE = 306; // 땅
-const TOWER = 88, SIDE = 18, LEFT = [10, 127, 244];
+const TOWER = 88, SIDE = 18, STEP = 117;
 const FLOORS = 102, FOOT = 12; // 창문 여섯 줄이 들어가는 높이와 그 아래 여백
 const BANNER = BASE - FOOT - FLOORS - 56; // 현수막은 창문 바로 위에 건다
 
@@ -21,7 +21,7 @@ const floors = (x, said) => {
 const cloth = (x, y, w, h, sag) => `M${x} ${y}q${w / 2} ${sag} ${w} 0v${h}q-${w / 2} ${sag} -${w} 0z`;
 const banner = (x, v) => {
   const y = BANNER, mid = x + TOWER / 2, shape = cloth(x - 1, y + 3, TOWER + 2, 44, 7);
-  return `<path d="M${x + 2} ${y + 4}l-5-6M${x + TOWER - 2} ${y + 4}l7-6" stroke="var(--ink)" stroke-width="1.5"/><g class="cloth"><path d="${shape}" fill="var(--side)" transform="translate(3 4)"/><path d="${shape}" fill="var(--cloth)" stroke="var(--ink)" stroke-width="1.5"/>${text(mid, y + 25, 16, '청약 접수')}${text(mid, y + 43, 17, short(v), ' fill="#a51414"')}</g>`;
+  return `<path d="M${x + 2} ${y + 4}l-5-6M${x + TOWER - 2} ${y + 4}l7-6" stroke="var(--ink)" stroke-width="1.5"/><g class="cloth"><path d="${shape}" fill="var(--side)" transform="translate(3 4)"/><path d="${shape}" fill="var(--cloth)" stroke="var(--ink)" stroke-width="1.5"/>${text(mid, y + 25, 16, '청약 접수')}${text(mid, y + 43, short(v).length > 8 ? 14 : 17, short(v), ' fill="#a51414"')}</g>`;
 };
 const taken = (x) => rect(x + 5, BANNER + 2, TOWER - 10, 40, '#efe6d2', ' stroke="var(--side)" stroke-dasharray="3 4"') + text(x + TOWER / 2, BANNER + 27, 14, '접수 끝남', ' fill="#5b5039"');
 
@@ -35,8 +35,10 @@ const FAR = '<path d="M0 306V210h34v-22h30v30h26v-62h22v70h30v-44h26v56h30v-90h2
 export const street = (list, label) => {
   const top = Math.max(...list.map((v) => v.n)), low = Math.min(...list.map((v) => v.n));
   const height = (n) => Math.round(258 + 36 * (top === low ? 1 : (n - low) / (top - low)));
-  const towers = list.map((v, i) => `<g data-a="${i}">${tower(v, list.length === 1 ? 136 : LEFT[i], height(v.n))}</g>`).join('');
-  return `<svg viewBox="0 4 360 302" role="img" aria-label="${esc(label)}">${FAR}<g font-weight="800" letter-spacing="-.5" text-anchor="middle" fill="var(--ink)">${towers}</g></svg>`;
+  const wide = list.length > 3 ? 10 + STEP * list.length : 360; // 세 채가 넘으면 옆으로 이어지는 거리가 된다
+  const towers = list.map((v, i) => `<g data-a="${i}">${tower(v, list.length === 1 ? 136 : (wide - STEP * list.length) / 2 + 5 + STEP * i, height(v.n))}</g>`).join('');
+  const far = Array.from({ length: Math.ceil(wide / 360) }, (_, i) => `<g transform="translate(${i * 360})">${FAR}</g>`).join('');
+  return `<svg viewBox="0 4 ${wide} 302" style="--wide:${(wide / 360 * (list.length > 3 ? .9 : 1)).toFixed(3)}" role="img" aria-label="${esc(label)}">${far}<g font-weight="800" letter-spacing="-.5" text-anchor="middle" fill="var(--ink)">${towers}</g></svg>`;
 };
 
 // 보내는 현수막: 건물 한 채에 크게 건다. 문구는 보낸 사람이 쓴 글이라 기기 글꼴로 그린다.

@@ -22,6 +22,7 @@ data.questions.forEach((q, i) => {
   add(`q-${q.id}`, `<span style="font-size:${q.text.length > 18 ? 48 : 54}px;display:block">“${esc(q.text)}”</span>`, line, view.picture(list));
 });
 for (const a of Object.values(data.areas)) add(`area-${a.page}`, `${esc(a.name)},<br>지금 청약<br>있나요?`, a.items.length ? `청약 ${a.items.length}건 남음` : '지금은 0건', view.picture(view.alone(a)));
+add('mine', '내 AI 답에도<br>현수막이<br>걸릴까?', '받은 답을<br>붙여 넣어 보세요', view.picture(view.towers(data, data.questions[first])));
 // 어느 청약을 보내도 같은 그림이 붙으므로 동네와 날짜를 적지 않는다
 add('hang', '현수막이<br>도착했어요', '눌러서<br>펼쳐 보세요', hung('여기 어때?', '어느 동네일까요', '청약 접수일이 적혀 있어요'));
 fs.mkdirSync(path.join(dist, 'og'), { recursive: true });

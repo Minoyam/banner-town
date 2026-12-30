@@ -15,7 +15,7 @@ const SPECIAL = /신혼부부특별/;
 export const view = (x, today, only) => {
   const w = x.windows.filter((v) => !only || only.test(v.label)), next = w.filter((v) => v.end >= today), use = next.length ? next : w;
   return {
-    id: only ? `${x.id}:special` : x.id, name: x.name, spot: x.spot, source: x.source, kind: x.kind, url: x.url, ...(x.note && { note: x.note }), ...(x.wait && { wait: true }),
+    id: only ? `${x.id}:special` : x.id, name: x.name, spot: x.spot, source: x.source, kind: x.kind, url: x.url, on: x.announced, ...(x.note && { note: x.note }), ...(x.wait && { wait: true }),
     start: use.map((v) => v.start).sort()[0], end: use.map((v) => v.end).sort().pop(),
     stages: only ? [{ label: '신혼부부 특별공급', start: use[0].start, end: use[0].end }] : stages(use),
   };
@@ -72,7 +72,7 @@ export const model = ({ genrank, notices, questions, areas }) => {
       picked.push({ page: r.page, n, by });
     }
     if (!picked.length) throw new Error(`한국 동네가 하나도 없는 질문: ${q.label}`);
-    return { id: q.id, label: q.label, text: q.text, slug: q.genrank, pick: q.pick, week: g.week || genrank.week, trials: g.trials, answers: g.answers, dated: g.dated, ai: g.ai, areas: picked, skipped, near: nearby(q.pick, notices.notices, today),
+    return { id: q.id, label: q.label, text: q.text, slug: q.genrank, pick: q.pick, week: g.week || genrank.week, trials: g.trials, answers: g.answers, talk: g.talk, dated: g.dated, ai: g.ai, areas: picked, skipped, near: nearby(q.pick, notices.notices, today),
       // 주택형을 아직 보지 못한 LH 임대 공고는 신혼·청년 목록에서 빠지므로 몇 건인지 알린다
       untyped: q.pick === 'all' ? 0 : notices.notices.filter((x) => x.untyped && !x.who.includes(q.pick) && NEAR.includes(x.region) && x.windows.some((w) => w.end >= today)).length };
   });
@@ -82,5 +82,9 @@ export const model = ({ genrank, notices, questions, areas }) => {
     const asked = questions.flatMap((q) => genrank.questions[q.genrank].areas.filter(([v]) => v === name).map(([, , n, by]) => ({ q: q.id, n, said: lit(genrank.questions[q.genrank], by) })));
     pages.set(r.page, { name, page: r.page, slug, seoul: r.seoul, ...areaNotices(r, notices.notices, today), asked });
   }
-  return { checked: today, week: genrank.week, since: notices.since, failed: { genrank: genrank.failed || null, notices: notices.failed || null }, questions: qs, areas: Object.fromEntries(pages), dropped };
+  // 붙여 넣은 답의 동네를 찾을 때 쓴다: 서울·경기·인천에 남은 청약과 주소, 그 동네를 말한 AI 답
+  const open = notices.notices.filter((x) => NEAR.includes(x.region) && x.windows.some((w) => w.end >= today)).map((x) => ({ ...view(x, today), at: x.gu ? x.gu.flatMap((g) => (x.places[g]?.length ? x.places[g] : ['']).map((d) => `서울특별시 ${g} ${d}`)).join('\n') : `${x.fullName}\n${x.address}`, ...(x.unplaced && { lost: x.region }) })).sort(soon);
+  const heard = {};
+  for (const q of questions) { const g = genrank.questions[q.genrank]; for (const [name, slug, n, by] of g.areas) if (!heard[name] || heard[name].n < n) heard[name] = { slug, n, said: lit(g, by) }; }
+  return { open, heard, readAt: genrank.readAt, checked: today, week: genrank.week, since: notices.since, failed: { genrank: genrank.failed || null, notices: notices.failed || null }, questions: qs, areas: Object.fromEntries(pages), dropped };
 };
