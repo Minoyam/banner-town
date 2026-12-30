@@ -1,6 +1,6 @@
 @font-face{font-family:"Banner Town";font-weight:500;font-display:swap;src:url(medium.woff2) format("woff2")}
 @font-face{font-family:"Banner Town";font-weight:700 800;font-display:swap;src:url(bold.woff2) format("woff2")}
-:root{color-scheme:light;--sky:#f0653a;--far:#cf4a24;--wall:#fbf6ea;--side:#d8cbb3;--ink:#1d2240;--cloth:#ffd51f;--soft:#5d6079;--line:#dcd8cc}
+:root{color-scheme:light;--sky:#f0653a;--far:#cf4a24;--wall:#fbf6ea;--side:#d8cbb3;--ink:#1d2240;--cloth:#ffd51f;--soft:#5d6079;--line:#dcd8cc;--off:#3a4063;--lit:#ffd51f;--night:#14182f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#fff;color:var(--ink);font:500 16px/1.55 "Banner Town","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
@@ -18,16 +18,21 @@ h1{font-size:clamp(31px,8.4vw,50px);margin:10px 0 14px}
 .ask{display:flex;flex-wrap:wrap;gap:8px}
 .ask a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border:2px solid var(--ink);border-radius:4px;font-weight:700;text-decoration:none}
 .ask a[aria-current]{background:var(--ink);color:#fff}
-.q{margin:12px 0 0;text-wrap:balance}
+.q{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;margin:6px 0 0}
+.q a,.note p a,.wk a{display:inline-flex;align-items:center;min-height:44px}
 .q .src{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;font-size:14px}
-.q .src a,.note p a,.q>a{display:inline-flex;align-items:center;min-height:44px}
-.q .fact{display:block;font-weight:800}
-.ib{display:inline-block}
+.wk{font-size:14px}
+.q .fact{flex-basis:100%;gap:.3em;font-weight:800;font-size:17px;text-decoration:none}
+.q .fact b{font-size:27px;letter-spacing:-.03em;line-height:1}
 svg{display:block;width:100%;height:auto}
 #pic [data-a]{cursor:pointer}
 .solo #pic [data-a]{cursor:auto}
 .road{background:var(--ink);color:#fff}
-.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px 0 10px}
+.names,.cites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.names{padding:6px 0 0}
+.cites{padding:0 0 10px;font-size:14px;text-align:center}
+.cites a{display:flex;align-items:center;justify-content:center;min-height:44px}
+.cites p{grid-column:1/-1;margin:0;color:#c9cbdc}
 .names a{color:#fff;padding:8px 4px;min-height:58px;text-align:center;line-height:1.35;border-radius:4px;text-decoration:none}
 .names a[aria-current]{background:#fff;color:var(--ink)}
 .names strong{display:block;font-weight:700}
@@ -74,9 +79,67 @@ li .pl{color:var(--soft);font-size:15px}
 .note summary{padding:11px 0;cursor:pointer;width:max-content}
 .note ul{margin:0;border:0;padding:0 0 12px 18px;max-width:70ch;list-style:disc}
 .note li{display:list-item;padding:0;border:0;margin:0 0 4px}
+.live{margin:0 0 10px;padding:10px 14px;border-left:0;background:#fff1b0;color:var(--ink);font-weight:700;font-size:15px}
+.live:empty,[hidden],.js{display:none!important}
+.js-on .js{display:inline-flex!important}
+.live button{min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:4px;background:#fff;font-weight:700}
+#pic .cloth{transform-box:fill-box;transform-origin:50% 0;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:scaleY(.04)}}
+@media(prefers-reduced-motion:reduce){#pic .cloth{animation:none}}
+
+/* 불 꺼진 아파트: 창문 하나가 이번 주 AI 답 하나 */
+.night{background:var(--night);color:#fff;padding-top:34px;padding-bottom:0;overflow:hidden}
+.night :focus-visible{outline-color:var(--cloth)}
+.night h2{font-size:clamp(25px,6.9vw,38px)}
+.night .tell>p{line-height:1.6;margin:10px 0 0;color:#c9cbdc;font-size:15px}
+.block{position:relative;margin:20px 0 0;padding:16px 10px 0;background:#2b3157;border-top:9px solid #454c7c}
+.house{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:1.25}
+.house caption,.w span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.house th{font-weight:500;color:#dfe0ec}
+.who{width:31%}
+.house tbody th{text-align:left;padding-right:6px}
+.house td{padding:4px 5px}
+.house tfoot a{display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center}
+.w{display:block;height:30px;background:var(--night);border:2px solid #454c7c;border-bottom-width:5px}
+.w.on{background:var(--lit);border-color:#fff}
+.w.no{border-style:dashed}
+.drop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;margin:6px -20px 0;padding:10px 24px;background:var(--cloth);color:var(--ink);font-weight:800;text-decoration:none;border-radius:2px 2px 50% 50%/2px 2px 9px 9px;box-shadow:0 5px 0 #0009}
+.drop b{font-size:25px;letter-spacing:-.02em;white-space:nowrap}
+.drop span{line-height:1.3;font-size:15px}
+.block::after{content:"";display:block;height:26px}
+.night .tell>p a{display:inline-block;padding:11px 0;margin:-11px 0;white-space:nowrap}
+.night .tell+.tell{margin-top:26px}
+/* 많이 말한 동네가 늘어선 거리: 세로 간판 */
+.line{display:flex;align-items:flex-end;gap:3px;height:226px;margin-top:14px}
+.line a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;height:calc(118px + 104px*var(--h));padding-top:6px;background:#2b3157;border-top:5px solid #454c7c;color:#dfe0ec;text-decoration:none;font-size:15px;overflow:hidden}
+.line b{font-size:14px;font-weight:800}
+.line span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-.02em;font-weight:700;margin-top:6px;white-space:nowrap}
+.line .lit{background:var(--wall);border-color:var(--cloth);color:var(--ink)}
+.line em{position:absolute;left:0;right:0;bottom:14px;padding:4px 0;background:var(--cloth);font-style:normal;font-weight:800;font-size:13px;text-align:center}
+
+/* 현수막 보내기 */
+.hang form{margin:0;max-width:440px}
+.hang label{display:block;font-weight:700}
+.hang input{width:100%;min-height:54px;margin:6px 0 0;padding:0 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:800 19px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.ready{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.ready button{min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:700;font-size:15px}
+.send{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+#sent{margin-top:10px}
+.mine{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.hang .pic{padding-top:16px}
+
+@media(max-width:859px){
+ .line{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;height:auto;gap:14px 4px}
+ .line a{height:calc(92px + 74px*var(--h));font-size:17px}.line b{font-size:16px}
+}
+@media(max-width:859px){.act{grid-column:1/-1}.act>*{flex:1 1 auto;justify-content:center;padding:0 8px}}
 @media(min-width:860px){
  .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px}
  header{grid-column:1/-1}.txt{align-self:center;padding-bottom:28px}.pic{align-self:end;padding-top:12px}
- .road .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px}.names{grid-column:2}
+ .road .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px}.names,.cites{grid-column:2}
+ .night .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+ .night .tell{display:flex;flex-direction:column}.night .tell+.tell{margin-top:0}
+ .night .block,.line{margin-top:auto}
+ .tell>p{margin-bottom:22px!important}.line{height:340px}.line a{height:calc(150px + 180px*var(--h));font-size:18px}
  li{grid-template-columns:150px minmax(0,1fr) auto}.act{grid-column:auto;margin:0;align-self:start}
 }

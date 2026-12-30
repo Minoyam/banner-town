@@ -58,27 +58,28 @@ export const nearby = (pick, notices, today) => notices.filter((x) => NEAR.inclu
 export const picks = (g, areas) => g.areas.filter(([name]) => rule(name, areas)).slice(0, 3); // 질문마다 화면에 거는 동네
 // 한 번 화면을 만든 동네는 순위에서 빠져도 이름을 남긴다. 주소와 달력 구독이 끊기지 않게 하려는 것이다
 export const remember = (areas, ...sets) => [...new Map(sets.flatMap((s) => [...(s?.kept || []), ...Object.values(s?.questions || {}).flatMap((g) => picks(g, areas).map(([name, slug]) => [name, slug]))]))];
+const lit = (g, by) => g.ai && by ? g.ai.map((m, i) => [by[i] || 0, m.trials]) : null; // AI 마다 [동네를 말한 답, 물은 답]
 export const model = ({ genrank, notices, questions, areas }) => {
   const today = notices.checked, pages = new Map(), dropped = [];
   const qs = questions.map((q) => {
     const g = genrank.questions[q.genrank], picked = [], skipped = [];
-    for (const [name, slug, n] of g.areas) {
+    for (const [name, slug, n, by] of g.areas) {
       if (picked.length === 3) break;
       const r = rule(name, areas);
       if (!r) { skipped.push(name); dropped.push(`${q.label}: ${name}`); continue; }
       if (!pages.has(r.page)) pages.set(r.page, { name, page: r.page, slug, seoul: r.seoul, ...areaNotices(r, notices.notices, today), asked: [] });
-      pages.get(r.page).asked.push({ q: q.id, n });
-      picked.push({ page: r.page, n });
+      pages.get(r.page).asked.push({ q: q.id, n, said: lit(g, by) });
+      picked.push({ page: r.page, n, by });
     }
     if (!picked.length) throw new Error(`한국 동네가 하나도 없는 질문: ${q.label}`);
-    return { id: q.id, label: q.label, text: q.text, slug: q.genrank, pick: q.pick, week: g.week || genrank.week, trials: g.trials, answers: g.answers, dated: g.dated, areas: picked, skipped, near: nearby(q.pick, notices.notices, today),
+    return { id: q.id, label: q.label, text: q.text, slug: q.genrank, pick: q.pick, week: g.week || genrank.week, trials: g.trials, answers: g.answers, dated: g.dated, ai: g.ai, areas: picked, skipped, near: nearby(q.pick, notices.notices, today),
       // 주택형을 아직 보지 못한 LH 임대 공고는 신혼·청년 목록에서 빠지므로 몇 건인지 알린다
       untyped: q.pick === 'all' ? 0 : notices.notices.filter((x) => x.untyped && !x.who.includes(q.pick) && NEAR.includes(x.region) && x.windows.some((w) => w.end >= today)).length };
   });
   for (const [name, slug] of genrank.kept || []) {
     const r = rule(name, areas);
     if (!r || pages.has(r.page)) continue;
-    const asked = questions.flatMap((q) => genrank.questions[q.genrank].areas.filter(([v]) => v === name).map(([, , n]) => ({ q: q.id, n })));
+    const asked = questions.flatMap((q) => genrank.questions[q.genrank].areas.filter(([v]) => v === name).map(([, , n, by]) => ({ q: q.id, n, said: lit(genrank.questions[q.genrank], by) })));
     pages.set(r.page, { name, page: r.page, slug, seoul: r.seoul, ...areaNotices(r, notices.notices, today), asked });
   }
   return { checked: today, week: genrank.week, since: notices.since, failed: { genrank: genrank.failed || null, notices: notices.failed || null }, questions: qs, areas: Object.fromEntries(pages), dropped };

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { saysDate, summarize, readGenrank } from '../src/genrank.mjs';
+import { saysDate, summarize, readGenrank, FORMAT } from '../src/genrank.mjs';
 import { normalize } from '../src/notices.mjs';
 import { remember, model, rule, areaNotices } from '../src/model.mjs';
-import { most, freshen, areaNow, areaPast, areaTitle, picture } from '../src/web/view.js';
+import { most, freshen, areaNow, areaPast, areaTitle, picture, facts, dark, towers, stage, sample } from '../src/web/view.js';
 import { ics } from '../src/ics.mjs';
 import fs from 'node:fs';
 
@@ -23,11 +23,13 @@ const result = (slug, o = {}) => ({
   cells_4w: { cells: [{ model_id: 'a', trials: 4, mentions: 3, mean_rank: 2, entity_id: 'n' }, { model_id: 'b', trials: 4, mentions: 1, mean_rank: 1, entity_id: 'n' }, { model_id: 'a', trials: 4, mentions: 4, mean_rank: 1, entity_id: 'd' }, { model_id: 'b', trials: 4, mentions: 0, mean_rank: null, entity_id: 'd' }] },
   entities: [{ id: 'n', slug: '노원구', name: '노원구' }, { id: 'd', slug: '도봉구', name: '도봉구' }], ...o });
 test('답에 나온 횟수를 더하고, 같으면 앞에 나온 동네를 먼저 둔다', () => {
-  assert.deepEqual(summarize(result('q')), { week: '2027-01-03', trials: 8, answers: 2, dated: 1, areas: [['도봉구', '도봉구', 4], ['노원구', '노원구', 4]] });
+  assert.deepEqual(summarize(result('q', { models: [{ model_id: 'a', name: 'a' }, { model_id: 'b', name: 'b' }, { model_id: 'c', name: '셋째 AI' }] })), { week: '2027-01-03', trials: 8, answers: 2, dated: 1,
+    ai: [{ name: 'a', trials: 4, dated: 1 }, { name: 'b', trials: 4, dated: 0 }, { name: '셋째 AI', trials: 0, dated: null }],
+    areas: [['도봉구', '도봉구', 4, [4, 0, 0]], ['노원구', '노원구', 4, [3, 1, 0]]] });
 });
 const api = (week, results = [result('q')], missing = []) => { const seen = []; const call = async (url) => { seen.push(url); return { ok: true, json: async () => url.includes('/runs') ? { runs: [{ week_start: week, status: 'completed', scope: 'national' }, { week_start: '2027-01-10', status: 'running', scope: 'national' }] } : { results, missing } }; }; return { seen, call }; };
 test('새 주가 나왔을 때만 답을 다시 받는다', async () => {
-  const saved = { week: '2027-01-03', how: 'api' }, a = api('2027-01-03');
+  const saved = { week: '2027-01-03', how: 'api', format: FORMAT }, a = api('2027-01-03');
   assert.equal(await readGenrank({ key: 'k', slugs: ['q'], saved, today: '2027-01-05', call: a.call }), saved);
   assert.equal(a.seen.length, 1);
   const b = api('2027-01-03'), got = await readGenrank({ key: 'k', slugs: ['q'], saved: { week: '2026-12-27', how: 'page' }, today: '2027-01-05', call: b.call });
@@ -126,4 +128,26 @@ test('달력 파일은 단계마다 일정을 만들고 줄 길이를 지킨다'
   assert.ok(t.split('\r\n').every((l) => Buffer.byteLength(l) <= 75)); assert.match(t, /X-WR-CALNAME:노원구 청약/);
   assert.equal(new Set(t.match(/UID:.*(\r\n .*)*/g)).size, 2);
   assert.match(ics([], '2027-01-01', '봉천 청약'), /^BEGIN:VCALENDAR[\s\S]*END:VCALENDAR\r\n$/);
+});
+
+// 창문 그림: 숫자와 불 켜진 창문이 같아야 한다
+const lights = (svg, on) => (svg.match(new RegExp(`fill="var\\(--${on ? 'lit' : 'off'}\\)"`, 'g')) || []).length;
+const lit = (dated = [0, 0]) => {
+  const q = { week: '2026-12-27', trials: 8, answers: 2, dated: dated.filter(Boolean).length, ai: dated.map((d, i) => ({ name: `AI ${i}`, trials: 4, dated: d })), areas: [['노원구', '노원구', 5, [4, 1]], ['공덕', '공덕', 2, [0, 2]]] };
+  return freshen(model({ genrank: { week: '2026-12-27', questions: { q } }, notices: { checked: '2027-01-01', since: { 청약홈: '2026-10-01', LH: '2026-10-01' }, notices: list(notice()) }, questions: [{ id: 'a', label: '가', genrank: 'q', text: '?', pick: 'all' }], areas }), '2027-01-01');
+};
+test('불 켜진 창문 수는 그 동네를 말한 AI 답의 수와 같다', () => {
+  const m = lit(), svg = picture(towers(m, m.questions[0]));
+  assert.equal(lights(svg, true), 7); assert.equal(lights(svg, true) + lights(svg, false), 16);
+});
+test('접수일을 말한 답만 아파트 창문에 불이 켜지고, 답이 없으면 따로 표시한다', () => {
+  assert.equal((dark(lit(), '/').match(/class="w on"/g) || []).length, 0);
+  const h = dark(lit([1, null]), '/'); assert.equal(h.match(/class="w on"/g).length, 1); assert.equal(h.match(/class="w no"/g).length, 1);
+});
+test('찾은 사실은 연 날짜에 맞게 다시 센다', () => {
+  const f = facts(lit()); assert.deepEqual([f.answers, f.dated, f.places.length, f.open, f.near, f.outside], [2, 0, 2, 1, 1, 0]);
+  const late = facts(freshen(lit(), '2027-01-08')); assert.deepEqual([late.open, late.near, late.outside], [0, 0, 0]);
+});
+test('보내는 현수막의 문구는 글자로만 넣는다', () => {
+  const m = lit(), svg = stage(sample(m), '<img src=x onerror=1>'); assert.ok(!svg.includes('<img')); assert.match(svg, /&lt;img/); assert.match(svg, /노원구 상계동/);
 });
