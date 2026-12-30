@@ -7,6 +7,81 @@
  },
  "notices": [
   {
+   "id": "LH:03:2015122300021265",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[전북지역본부]2026년 4차 청년매입임대주택",
+   "fullName": "[정정공고][전북지역본부]2026년 4차 청년매입임대주택 예비입주자 모집공고",
+   "region": "전북",
+   "spot": "전북",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "youth"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-04",
+     "end": "2027-01-06"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021265&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021266",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅰ",
+   "fullName": "[정정공고][전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
+   "region": "전북",
+   "spot": "전북",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-04",
+     "end": "2027-01-06"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021266&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021267",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형)",
+   "fullName": "[정정공고][전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "region": "전북",
+   "spot": "전북",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-04",
+     "end": "2027-01-06"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021267&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
    "id": "LH:02:0000061243",
    "source": "LH",
    "kind": "분양",
@@ -124,6 +199,56 @@
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021240&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
+   "id": "LH:03:2015122300021245",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[경기남부] 신혼·신생아 매입임대주택Ⅰ",
+   "fullName": "[경기남부] 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
+   "region": "경기",
+   "spot": "경기",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021246",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[경기남부] 신혼·신생아 매입임대주택Ⅱ(전세형)",
+   "fullName": "[경기남부] 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+   "region": "경기",
+   "spot": "경기",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
    "id": "LH:03:2015122300021247",
    "source": "LH",
    "kind": "임대",
@@ -166,6 +291,77 @@
    ],
    "announced": "2026-12-30",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021250",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[경기남부] 수원시 청년 매입임대주택",
+   "fullName": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
+   "region": "경기",
+   "spot": "경기",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "youth"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021251",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[전남광주통합특별시 해남군] 다자녀 매입임대주택",
+   "fullName": "[전남광주통합특별시 해남군] 다자녀 매입임대주택 예비입주자 모집 공고",
+   "region": "전국",
+   "spot": "전국",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-15"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021251&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021252",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[전남광주통합특별시 해남군] 일반 매입임대주택",
+   "fullName": "[전남광주통합특별시 해남군] 일반 매입임대주택 예비입주자 모집 공고",
+   "region": "전국",
+   "spot": "전국",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-15"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021252&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH:03:2015122300021253",
@@ -237,6 +433,31 @@
    ],
    "announced": "2026-12-30",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021259&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021260",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택",
+   "fullName": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+   "region": "경기",
+   "spot": "경기",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "youth"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH:03:2015122300021261",
@@ -327,6 +548,50 @@
    ],
    "announced": "2026-12-30",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021264&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021268",
+   "source": "LH",
+   "kind": "임대",
+   "name": "세종시 분양전환형 든든전세주택",
+   "fullName": "세종시 분양전환형 든든전세주택 입주자 모집공고",
+   "region": "세종",
+   "spot": "세종",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021268&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021269",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[기존임차인]세종시 분양전환형 든든전세주택",
+   "fullName": "[기존임차인]세종시 분양전환형 든든전세주택 입주자 모집공고",
+   "region": "세종",
+   "spot": "세종",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021269&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH:03:2015122300021232",
@@ -492,81 +757,6 @@
    ],
    "announced": "2026-12-24",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021207&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "LH:03:2015122300021225",
-   "source": "LH",
-   "kind": "임대",
-   "name": "[전북지역본부]2026년 4차 청년매입임대주택",
-   "fullName": "[전북지역본부]2026년 4차 청년매입임대주택 예비입주자 모집공고",
-   "region": "전북",
-   "spot": "전북",
-   "address": "",
-   "unplaced": true,
-   "untyped": true,
-   "wait": true,
-   "who": [
-    "youth"
-   ],
-   "windows": [
-    {
-     "label": "청약 접수",
-     "start": "2027-01-04",
-     "end": "2027-01-06"
-    }
-   ],
-   "announced": "2026-12-24",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021225&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "LH:03:2015122300021226",
-   "source": "LH",
-   "kind": "임대",
-   "name": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅰ",
-   "fullName": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
-   "region": "전북",
-   "spot": "전북",
-   "address": "",
-   "unplaced": true,
-   "untyped": true,
-   "wait": true,
-   "who": [
-    "newlywed"
-   ],
-   "windows": [
-    {
-     "label": "청약 접수",
-     "start": "2027-01-04",
-     "end": "2027-01-06"
-    }
-   ],
-   "announced": "2026-12-24",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021226&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "LH:03:2015122300021227",
-   "source": "LH",
-   "kind": "임대",
-   "name": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형)",
-   "fullName": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-   "region": "전북",
-   "spot": "전북",
-   "address": "",
-   "unplaced": true,
-   "untyped": true,
-   "wait": true,
-   "who": [
-    "newlywed"
-   ],
-   "windows": [
-    {
-     "label": "청약 접수",
-     "start": "2027-01-04",
-     "end": "2027-01-06"
-    }
-   ],
-   "announced": "2026-12-24",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021227&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH:03:2015122300021234",
