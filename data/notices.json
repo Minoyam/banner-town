@@ -7,6 +7,29 @@
  },
  "notices": [
   {
+   "id": "LH:03:2015122300021253",
+   "source": "LH",
+   "kind": "임대",
+   "name": "경남 함양군 서하면 다자녀 매입임대주택",
+   "fullName": "경남 함양군 서하면 다자녀 매입임대주택 예비입주자 모집공고",
+   "region": "전국",
+   "spot": "전국",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-15"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021253&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
    "id": "LH:03:2015122300021232",
    "source": "LH",
    "kind": "임대",
@@ -21533,41 +21556,6 @@
    ],
    "announced": "2025-11-28",
    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025820016&pblancNo=2025820016"
-  },
-  {
-   "id": "HOME:2025000592",
-   "source": "청약홈",
-   "kind": "분양",
-   "name": "이안 연동스퀘어",
-   "fullName": "이안 연동스퀘어",
-   "region": "제주",
-   "spot": "제주 제주시 연동",
-   "address": "제주특별자치도 제주시 연동 282-4 외 4필지",
-   "who": [],
-   "windows": [
-    {
-     "label": "1순위 해당지역",
-     "start": "2025-12-08",
-     "end": "2025-12-08"
-    },
-    {
-     "label": "1순위 기타지역",
-     "start": "2025-12-08",
-     "end": "2025-12-08"
-    },
-    {
-     "label": "2순위 해당지역",
-     "start": "2025-12-09",
-     "end": "2025-12-09"
-    },
-    {
-     "label": "2순위 기타지역",
-     "start": "2025-12-09",
-     "end": "2025-12-09"
-    }
-   ],
-   "announced": "2025-11-27",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000592&pblancNo=2025000592"
   },
   {
    "id": "HOME:2025000604",
