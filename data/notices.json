@@ -7,6 +7,167 @@
  },
  "notices": [
   {
+   "id": "LH:02:0000061243",
+   "source": "LH",
+   "kind": "분양",
+   "name": "안산신길2 A-1블록 신혼희망타운(공공분양)",
+   "fullName": "안산신길2 A-1블록 신혼희망타운(공공분양) 입주자모집공고",
+   "region": "경기",
+   "spot": "경기 안산시 단원구 신길동",
+   "address": "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-1블록",
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "예비신혼부부",
+     "start": "2027-01-18",
+     "end": "2027-01-19"
+    },
+    {
+     "label": "신혼부부",
+     "start": "2027-01-18",
+     "end": "2027-01-19"
+    },
+    {
+     "label": "한부모가족",
+     "start": "2027-01-18",
+     "end": "2027-01-19"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
+  },
+  {
+   "id": "LH:02:0000061244",
+   "source": "LH",
+   "kind": "분양",
+   "name": "고양창릉 S-2블록 공공분양주택",
+   "fullName": "고양창릉 S-2블록 공공분양주택 입주자모집공고",
+   "region": "경기",
+   "spot": "경기 고양시 덕양구 도내동",
+   "address": "경기도 고양시 덕양구 도내동 고양창릉 공공주택지구내 S-2블록",
+   "who": [],
+   "windows": [
+    {
+     "label": "다자녀특별(85㎡이하)",
+     "start": "2027-01-25",
+     "end": "2027-01-25"
+    },
+    {
+     "label": "신혼부부특별",
+     "start": "2027-01-25",
+     "end": "2027-01-25"
+    },
+    {
+     "label": "생애최초특별",
+     "start": "2027-01-25",
+     "end": "2027-01-25"
+    },
+    {
+     "label": "노부모부양특별(85㎡이하)",
+     "start": "2027-01-25",
+     "end": "2027-01-25"
+    },
+    {
+     "label": "기관추천",
+     "start": "2027-01-25",
+     "end": "2027-01-25"
+    },
+    {
+     "label": "신생아특별",
+     "start": "2027-01-25",
+     "end": "2027-01-25"
+    },
+    {
+     "label": "일반공급(우선)",
+     "start": "2027-01-26",
+     "end": "2027-01-27"
+    },
+    {
+     "label": "일반공급(추첨)",
+     "start": "2027-01-26",
+     "end": "2027-01-27"
+    },
+    {
+     "label": "신생아 우선공급",
+     "start": "2027-01-26",
+     "end": "2027-01-27"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
+  },
+  {
+   "id": "LH:03:2015122300021240",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[인천지역본부] 26년 8차 청년 매입임대주택",
+   "fullName": "[인천지역본부] 26년 8차 청년 매입임대주택 예비입주자 모집공고(인천)",
+   "region": "인천",
+   "spot": "인천",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [
+    "youth"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-12"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021240&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021247",
+   "source": "LH",
+   "kind": "임대",
+   "name": "집주인 임대주택",
+   "fullName": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+   "region": "서울",
+   "spot": "서울",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "wait": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021247&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021249",
+   "source": "LH",
+   "kind": "임대",
+   "name": "의왕초평 A-4블록 통합공공임대주택 최초",
+   "fullName": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+   "region": "경기",
+   "spot": "경기 의왕시 초평동",
+   "address": "경기도 의왕시 초평동 71-3",
+   "untyped": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
+  },
+  {
    "id": "LH:03:2015122300021253",
    "source": "LH",
    "kind": "임대",
@@ -28,6 +189,144 @@
    ],
    "announced": "2026-12-30",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021253&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021254",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[강원지역본부] 26년 4차 기숙사형 청년주택 예비자 모집공고",
+   "fullName": "[강원지역본부] 26년 4차 기숙사형 청년주택 예비자 모집공고",
+   "region": "강원",
+   "spot": "강원",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [
+    "youth"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021254&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021259",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[강원지역본부] 26년 4차 신혼신생아1 매입임대주택 예비자 모집공고",
+   "fullName": "[강원지역본부] 26년 4차 신혼신생아1 매입임대주택 예비자 모집공고",
+   "region": "강원",
+   "spot": "강원",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021259&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021261",
+   "source": "LH",
+   "kind": "임대",
+   "name": "대구연호 A-3BL 일자리연계형 통합공공임대주택",
+   "fullName": "대구연호 A-3BL 일자리연계형 통합공공임대주택 입주자모집",
+   "region": "대구",
+   "spot": "대구 수성구 연호동",
+   "address": "대구광역시 수성구 연호동 254-1",
+   "untyped": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-12",
+     "end": "2027-01-14"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021261&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021262",
+   "source": "LH",
+   "kind": "임대",
+   "name": "대구연호 A-2BL 고령자복지 통합공공임대주택",
+   "fullName": "대구연호 A-2BL 고령자복지 통합공공임대주택 입주자모집",
+   "region": "대구",
+   "spot": "대구 수성구 이천동",
+   "address": "대구광역시 수성구 이천동 236-1",
+   "untyped": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-12",
+     "end": "2027-01-14"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021262&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021263",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[강원지역본부] 26년 4차 신혼신생아2(전세형) 매입임대주택 예비자 모집공고",
+   "fullName": "[강원지역본부] 26년 4차 신혼신생아2(전세형) 매입임대주택 예비자 모집공고",
+   "region": "강원",
+   "spot": "강원",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021263&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021264",
+   "source": "LH",
+   "kind": "임대",
+   "name": "[강원지역본부] 26년 4차 청년 매입임대주택 예비자 모집공고",
+   "fullName": "[강원지역본부] 26년 4차 청년 매입임대주택 예비자 모집공고",
+   "region": "강원",
+   "spot": "강원",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [
+    "youth"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021264&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH:03:2015122300021232",
