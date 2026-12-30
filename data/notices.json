@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "since": {
   "청약홈": "2025-09-19",
-  "LH": "2026-10-30",
+  "LH": "2026-11-02",
   "마이홈": "2026-11-30"
  },
  "notices": [
@@ -80,6 +80,28 @@
    ],
    "announced": "2026-12-30",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021267&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021274",
+   "source": "LH",
+   "kind": "임대",
+   "name": "세종시 분양전환형 든든전세주택",
+   "fullName": "[정정공고]세종시 분양전환형 든든전세주택 입주자 모집공고",
+   "region": "세종",
+   "spot": "세종",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021274&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH:02:0000061243",
@@ -548,28 +570,6 @@
    ],
    "announced": "2026-12-30",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021264&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "LH:03:2015122300021268",
-   "source": "LH",
-   "kind": "임대",
-   "name": "세종시 분양전환형 든든전세주택",
-   "fullName": "세종시 분양전환형 든든전세주택 입주자 모집공고",
-   "region": "세종",
-   "spot": "세종",
-   "address": "",
-   "unplaced": true,
-   "untyped": true,
-   "who": [],
-   "windows": [
-    {
-     "label": "청약 접수",
-     "start": "2027-01-11",
-     "end": "2027-01-13"
-    }
-   ],
-   "announced": "2026-12-30",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021268&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH:03:2015122300021269",
@@ -5955,122 +5955,6 @@
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020962&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026"
   },
   {
-   "id": "LH:02:0000061189",
-   "source": "LH",
-   "kind": "분양",
-   "name": "안산신길2 A-6블록 신혼희망타운(공공분양)",
-   "fullName": "안산신길2 A-6블록 신혼희망타운(공공분양) 입주자모집공고",
-   "region": "경기",
-   "spot": "경기 안산시 단원구 신길동",
-   "address": "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-6블록",
-   "who": [
-    "newlywed"
-   ],
-   "windows": [
-    {
-     "label": "예비신혼부부",
-     "start": "2026-11-23",
-     "end": "2026-11-24"
-    },
-    {
-     "label": "신혼부부",
-     "start": "2026-11-23",
-     "end": "2026-11-24"
-    },
-    {
-     "label": "한부모가족",
-     "start": "2026-11-23",
-     "end": "2026-11-24"
-    }
-   ],
-   "announced": "2026-10-30",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061189&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
-  },
-  {
-   "id": "LH:02:0000061197",
-   "source": "LH",
-   "kind": "분양",
-   "name": "인천가정2 A-2블록 신혼희망타운(공공분양) 잔여세대 추가",
-   "fullName": "인천가정2 A-2블록 신혼희망타운(공공분양) 잔여세대 추가 입주자모집공고",
-   "region": "인천",
-   "spot": "인천 서해구 가정동",
-   "address": "인천광역시 서해구 가정동 인천가정2지구 A-2블록 일원",
-   "who": [
-    "newlywed"
-   ],
-   "windows": [
-    {
-     "label": "무순위",
-     "start": "2026-11-09",
-     "end": "2026-11-09"
-    }
-   ],
-   "announced": "2026-10-30",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061197&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027"
-  },
-  {
-   "id": "LH:02:0000061198",
-   "source": "LH",
-   "kind": "분양",
-   "name": "인천가정2 B2블록 공공분양 잔여세대",
-   "fullName": "인천가정2 B2블록 공공분양 잔여세대 입주자모집공고(순번추첨 동호지정)",
-   "region": "인천",
-   "spot": "인천 서해구 가정동",
-   "address": "인천광역시 서해구 가정동 인천가정2  공동지구내 B2블록",
-   "who": [],
-   "windows": [
-    {
-     "label": "순번추첨 동호지정",
-     "start": "2026-11-09",
-     "end": "2026-11-10"
-    }
-   ],
-   "announced": "2026-10-30",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061198&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027"
-  },
-  {
-   "id": "LH:03:2015122300020992",
-   "source": "LH",
-   "kind": "임대",
-   "name": "평창장평 통합공공임대주택(일반형)",
-   "fullName": "평창장평 통합공공임대주택(일반형) 입주자 모집",
-   "region": "강원",
-   "spot": "강원 평창군 장평리",
-   "address": "강원특별자치도 평창군 용평면 장평리 317-2",
-   "untyped": true,
-   "who": [],
-   "windows": [
-    {
-     "label": "청약 접수",
-     "start": "2026-11-16",
-     "end": "2026-11-20"
-    }
-   ],
-   "announced": "2026-10-30",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020992&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
-  },
-  {
-   "id": "LH:03:2015122300020993",
-   "source": "LH",
-   "kind": "임대",
-   "name": "평창장평 통합공공임대주택(고령자복지형)",
-   "fullName": "평창장평 통합공공임대주택(고령자복지형) 입주자 모집",
-   "region": "강원",
-   "spot": "강원 평창군 장평리",
-   "address": "강원특별자치도 평창군 용평면 장평리 317-2",
-   "untyped": true,
-   "who": [],
-   "windows": [
-    {
-     "label": "청약 접수",
-     "start": "2026-11-16",
-     "end": "2026-11-20"
-    }
-   ],
-   "announced": "2026-10-30",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020993&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
-  },
-  {
    "id": "HOME:2026000636",
    "source": "청약홈",
    "kind": "분양",
@@ -8907,6 +8791,53 @@
    ],
    "announced": "2026-10-30",
    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000539&pblancNo=2026000539"
+  },
+  {
+   "id": "HOME:2026820013",
+   "source": "청약홈",
+   "kind": "분양",
+   "name": "안산신길2 A-6블록 신혼희망타운(공공분양)(본청약)",
+   "fullName": "안산신길2 A-6블록 신혼희망타운(공공분양)(본청약)",
+   "region": "경기",
+   "spot": "경기 안산시 단원구 신길동",
+   "address": "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-6블록",
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "1순위 해당지역",
+     "start": "2026-11-16",
+     "end": "2026-11-23"
+    },
+    {
+     "label": "1순위 경기",
+     "start": "2026-11-16",
+     "end": "2026-11-23"
+    },
+    {
+     "label": "1순위 기타지역",
+     "start": "2026-11-16",
+     "end": "2026-11-23"
+    },
+    {
+     "label": "2순위 해당지역",
+     "start": "2026-11-24",
+     "end": "2026-11-24"
+    },
+    {
+     "label": "2순위 경기",
+     "start": "2026-11-24",
+     "end": "2026-11-24"
+    },
+    {
+     "label": "2순위 기타지역",
+     "start": "2026-11-24",
+     "end": "2026-11-24"
+    }
+   ],
+   "announced": "2026-10-30",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820013&pblancNo=2026820013"
   },
   {
    "id": "HOME:2026000499",
