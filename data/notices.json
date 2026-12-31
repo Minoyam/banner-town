@@ -7,6 +7,27 @@
  },
  "notices": [
   {
+   "id": "LH:03:2015122300021214",
+   "source": "LH",
+   "kind": "임대",
+   "name": "완도중도 통합공공임대(고령자복지주택) 최초 입주자모집(2026.12.31.공고)",
+   "fullName": "완도중도 통합공공임대(고령자복지주택) 최초 입주자모집(2026.12.31.공고)",
+   "region": "전남",
+   "spot": "전남 완도군 중도리",
+   "address": "전남광주통합특별시 완도군 완도읍 중도리 760-1",
+   "untyped": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-15",
+     "end": "2027-01-20"
+    }
+   ],
+   "announced": "2026-12-31",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021214&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
+  },
+  {
    "id": "LH:03:2015122300021265",
    "source": "LH",
    "kind": "임대",
@@ -5953,6 +5974,56 @@
    ],
    "announced": "2026-11-02",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020962&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026"
+  },
+  {
+   "id": "HOME:2026000647",
+   "source": "청약홈",
+   "kind": "분양",
+   "name": "구리갈매역세권 S-1블록 우미 린 더 시그니처",
+   "fullName": "구리갈매역세권 S-1블록 우미 린 더 시그니처",
+   "region": "경기",
+   "spot": "경기 구리시",
+   "address": "경기도 구리시 구리갈매역세권 공공주택지구 S1BL",
+   "who": [],
+   "windows": [
+    {
+     "label": "특별공급",
+     "start": "2027-01-11",
+     "end": "2027-01-11"
+    },
+    {
+     "label": "1순위 해당지역",
+     "start": "2027-01-12",
+     "end": "2027-01-12"
+    },
+    {
+     "label": "1순위 경기",
+     "start": "2027-01-12",
+     "end": "2027-01-12"
+    },
+    {
+     "label": "1순위 기타지역",
+     "start": "2027-01-12",
+     "end": "2027-01-12"
+    },
+    {
+     "label": "2순위 해당지역",
+     "start": "2027-01-13",
+     "end": "2027-01-13"
+    },
+    {
+     "label": "2순위 경기",
+     "start": "2027-01-13",
+     "end": "2027-01-13"
+    },
+    {
+     "label": "2순위 기타지역",
+     "start": "2027-01-13",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-30",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647"
   },
   {
    "id": "HOME:2026000636",
@@ -21631,46 +21702,6 @@
    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000582&pblancNo=2025000582"
   },
   {
-   "id": "HOME:2025000545",
-   "source": "청약홈",
-   "kind": "분양",
-   "name": "이천 증포5지구 칸타빌 에듀파크",
-   "fullName": "이천 증포5지구 칸타빌 에듀파크",
-   "region": "경기",
-   "spot": "경기 이천시 증포동",
-   "address": "경기도 이천시 증포동 107-2번지 일원",
-   "who": [],
-   "windows": [
-    {
-     "label": "특별공급",
-     "start": "2025-12-08",
-     "end": "2025-12-08"
-    },
-    {
-     "label": "1순위 해당지역",
-     "start": "2025-12-09",
-     "end": "2025-12-09"
-    },
-    {
-     "label": "1순위 기타지역",
-     "start": "2025-12-09",
-     "end": "2025-12-09"
-    },
-    {
-     "label": "2순위 해당지역",
-     "start": "2025-12-10",
-     "end": "2025-12-10"
-    },
-    {
-     "label": "2순위 기타지역",
-     "start": "2025-12-10",
-     "end": "2025-12-10"
-    }
-   ],
-   "announced": "2025-11-28",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000545&pblancNo=2025000545"
-  },
-  {
    "id": "HOME:2025000553",
    "source": "청약홈",
    "kind": "분양",
@@ -22208,51 +22239,6 @@
    ],
    "announced": "2025-09-30",
    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000489&pblancNo=2025000489"
-  },
-  {
-   "id": "HOME:2025000470",
-   "source": "청약홈",
-   "kind": "분양",
-   "name": "남양주진접2지구 A-7블록 공공분양주택 입주자모집(본청약)",
-   "fullName": "남양주진접2지구 A-7블록 공공분양주택 입주자모집(본청약)",
-   "region": "경기",
-   "spot": "경기 남양주시 내각리",
-   "address": "경기도 남양주시 진접읍 내각리, 연평리 일원 남양주진접2 공공주택지구내 A-7블록",
-   "who": [],
-   "windows": [
-    {
-     "label": "1순위 해당지역",
-     "start": "2025-10-13",
-     "end": "2025-10-15"
-    },
-    {
-     "label": "1순위 경기",
-     "start": "2025-10-13",
-     "end": "2025-10-15"
-    },
-    {
-     "label": "1순위 기타지역",
-     "start": "2025-10-13",
-     "end": "2025-10-15"
-    },
-    {
-     "label": "2순위 해당지역",
-     "start": "2025-10-16",
-     "end": "2025-10-17"
-    },
-    {
-     "label": "2순위 경기",
-     "start": "2025-10-16",
-     "end": "2025-10-17"
-    },
-    {
-     "label": "2순위 기타지역",
-     "start": "2025-10-16",
-     "end": "2025-10-17"
-    }
-   ],
-   "announced": "2025-09-26",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000470&pblancNo=2025000470"
   },
   {
    "id": "HOME:2025820015",
