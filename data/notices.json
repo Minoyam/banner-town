@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "since": {
   "청약홈": "2025-09-19",
   "LH": "2026-11-02",
@@ -26,6 +26,105 @@
    ],
    "announced": "2026-12-31",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021214&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021271",
+   "source": "LH",
+   "kind": "임대",
+   "name": "2026년 4차 대구경북지역 청년매입임대",
+   "fullName": "2026년 4차 대구경북지역 청년매입임대 입주자 모집공고",
+   "region": "대구광역시 외",
+   "spot": "대구광역시 외",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [
+    "youth"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-31",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021271&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021272",
+   "source": "LH",
+   "kind": "임대",
+   "name": "2026년 4차 대구경북지역 신혼ㆍ신생아Ⅰ매입임대",
+   "fullName": "2026년 4차 대구경북지역 신혼ㆍ신생아Ⅰ매입임대 입주자 모집공고",
+   "region": "대구광역시 외",
+   "spot": "대구광역시 외",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-31",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021272&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021273",
+   "source": "LH",
+   "kind": "임대",
+   "name": "2026년 4차 대구경북지역 신혼ㆍ신생아Ⅱ(전세형)",
+   "fullName": "2026년 4차 대구경북지역 신혼ㆍ신생아Ⅱ(전세형) 입주자 모집공고",
+   "region": "대구광역시 외",
+   "spot": "대구광역시 외",
+   "address": "",
+   "unplaced": true,
+   "untyped": true,
+   "who": [
+    "newlywed"
+   ],
+   "windows": [
+    {
+     "label": "청약 접수",
+     "start": "2027-01-11",
+     "end": "2027-01-13"
+    }
+   ],
+   "announced": "2026-12-31",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021273&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH:03:2015122300021275",
+   "source": "LH",
+   "kind": "임대",
+   "name": "전주시(전주평화1,전주평화4) 영구임대주택",
+   "fullName": "전주시(전주평화1,전주평화4) 영구임대주택 예비입주자 모집 공고(공고일:2027.01.01.)",
+   "region": "전북",
+   "spot": "전북 전주시 완산구 평화동",
+   "address": "전북특별자치도 전주시 완산구 덕적골2길 25(평화동1가,주공아파트)\n전북특별자치도 전주시 완산구 모악로 4726(평화동2가,전주평화주공4단지아파트)",
+   "untyped": true,
+   "wait": true,
+   "who": [],
+   "windows": [
+    {
+     "label": "전주평화4 영구임대주택",
+     "start": "2027-01-01",
+     "end": "2027-12-31"
+    },
+    {
+     "label": "전주평화주공1단지",
+     "start": "2027-01-04",
+     "end": "2027-12-31"
+    }
+   ],
+   "announced": "2026-12-31",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021275&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026"
   },
   {
    "id": "LH:03:2015122300021265",
