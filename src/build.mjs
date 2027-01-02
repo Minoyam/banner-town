@@ -26,15 +26,20 @@ ${data ? `<script type="application/json" id="data">${JSON.stringify(data).repla
 const header = (data) => `<header><a class="name" href="${root}">${NAME}</a><a href="${view.GENRANK}/c/places-realestate" target="_blank" rel="noopener">출처: GenRank.com</a></header>`;
 const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c % 28 ? a : b); };
 
+// 첫 화면에 넣는 자료. 시·군·구 70여 곳의 공고까지 넣으면 무거우므로 건물로 그리는 동네만 넣는다
+const light = (data) => { const used = new Set(data.questions.flatMap((q) => q.areas.map((v) => v.page))); return { ...data, dropped: undefined, open: undefined, heard: undefined, areas: Object.fromEntries(Object.entries(data.areas).filter(([k]) => used.has(k))) }; };
+const mapPart = (data) => `<section class="night town pad" id="map"><div class="in" id="towns">${view.map(data, root)}</div></section>`;
 export const home = (data, qi, path) => {
-  const q = data.questions[qi], ai = Math.max(0, q.areas.findIndex(({ page: p }) => data.areas[p].items.length)), list = view.towers(data, q), found = view.facts(data);
+  const q = data.questions[qi], ai = Math.max(0, q.areas.findIndex(({ page: p }) => data.areas[p].items.length)), list = view.towers(data, q), found = view.facts(data), f = view.spread(data);
   const has = list.filter((v) => v.area.items.length).map((v) => v.area.name), all = list.map((v) => v.area.name).join(', ');
-  return page({ path, id: path ? `q-${q.id}` : 'home', data: { ...data, dropped: undefined, open: undefined, heard: undefined }, attrs: ` data-q="${q.id}"`,
+  return page({ path, id: path ? `q-${q.id}` : 'home', data: light(data), attrs: ` data-q="${q.id}"`,
     title: path ? view.questionTitle(data, q) : `${NAME}: AI가 말한 그 동네, 지금 청약 있나요?`,
-    desc: !path ? `AI 답 ${found.answers}개 중 청약 접수일을 알려 준 답은 ${found.dated}개였습니다. AI가 많이 말한 동네 ${found.places.length}곳에 지금 남은 청약과 접수일을 보여 줍니다. ${view.md(data.checked)} 확인.` : `${q.text} AI 답에 많이 나온 ${all} 가운데 ${has.length ? `${has.join(', ')}에 청약이 남아 있습니다` : '지금 청약이 남은 곳은 찾지 못했습니다'}. 서울·경기·인천의 남은 청약 ${q.near.length}건도 보여 줍니다. ${view.md(data.checked)} 확인.`,
-    body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><p class="today" id="today">${view.todayLine(data, root)}</p><h1>AI가 말한 그 동네,<br>지금 청약 있나요?</h1><nav class="ask" id="ask" aria-label="AI에게 물은 질문 고르기">${view.askButtons(data, qi, root)}</nav><p class="q" id="q">${view.question(data, q)}</p></div><div class="pic" id="pic">${view.picture(list)}</div></div></section>
+    desc: !path ? `AI 답 ${found.answers}개 중 청약 접수일을 알려 준 답은 ${found.dated}개였습니다. 서울·경기·인천 시·군·구 ${f.towns.length}곳에 지금 남은 청약 ${found.near}건과 접수일을 보여 줍니다. ${view.md(data.checked)} 확인.` : `${q.text} AI 답에 많이 나온 ${all} 가운데 ${has.length ? `${has.join(', ')}에 청약이 남아 있습니다` : '지금 청약이 남은 곳은 찾지 못했습니다'}. 서울·경기·인천의 남은 청약 ${q.near.length}건도 보여 줍니다. ${view.md(data.checked)} 확인.`,
+    body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><p class="today" id="today">${view.todayLine(data)}</p><h1>AI가 말한 그 동네,<br>지금 청약 있나요?</h1><nav class="ask" id="ask" aria-label="AI에게 물은 질문 고르기">${view.askButtons(data, qi, root)}</nav>
+<form class="give js" id="give"><textarea id="given" rows="1" aria-label="우리 동네 이름이나 AI에게 받은 답" placeholder="우리 동네나 받은 AI 답"></textarea><button>현수막 걸기</button></form><p class="live" id="told" role="status"></p><p class="q" id="q">${view.question(data, q)}</p></div><div class="pic" id="pic">${view.picture(list)}</div></div></section>
 <section class="road pad"><div class="in"><nav class="names" id="names" aria-label="동네 고르기">${view.names(data, q, ai, root)}</nav><div class="cites" id="cites">${view.cites(data, q)}</div></div></section>
 <section class="answer pad"><div class="in"><p class="live" id="live" role="status"></p><div id="mine">${view.answer(data, data.areas[q.areas[ai].page], root)}</div></div></section>
+${mapPart(data)}
 <section class="night pad" id="dark"><div class="in" id="night">${view.dark(data, root)}</div></section>
 <section class="open pad"><div class="in" id="near">${view.nearList(data, q, root)}</div></section></main>
 <footer class="note pad"><div class="in" id="foot">${view.footer(data, q.skipped)}</div></footer>` });
@@ -45,13 +50,21 @@ export const areaPage = (data, a) => {
   return page({ path, id: `area-${a.page}`, data: { checked: data.checked, readAt: data.readAt, week: data.week, since: data.since, failed: data.failed, questions: [], areas: { [a.page]: a } }, attrs: ' class="solo"',
     title: `${view.areaTitle(a)} | ${NAME}`,
     desc: `${a.items.length ? `${a.name}에 남은 청약: ${a.items.map((v) => `${v.name} ${view.range(v.stages[0])}`).join(', ')}.` : `${a.name}에 지금 남은 청약을 찾지 못했습니다.${last ? ` 마지막 접수는 ${last.end.slice(0, 4)}년 ${view.md(last.end)}에 끝난 ${last.name}입니다.` : ''}`} 새 청약은 달력으로 받을 수 있습니다. ${view.md(data.checked)} 확인.`,
-    body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><h1>${esc(a.name)},<br>지금 청약 있나요?</h1><p class="q"><span class="src"><span>${top ? `최근 4주 답 ${top.trials}개 중 ${n}개에 나온 동네` : '최근 4주 답에 많이 나온 동네에서는 빠짐'}</span><a href="${view.GENRANK}/${a.slug ? `e/${encodeURIComponent(a.slug)}` : 'c/places-realestate'}" target="_blank" rel="noopener">${view.week(top || data)}</a></span></p></div><div class="pic" id="pic">${view.picture(view.alone(a))}</div></div></section>
+    body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><h1>${esc(a.name)},<br>지금 청약 있나요?</h1><p class="q"><span class="src"><span>${top ? `최근 4주 답 ${top.trials}개 중 ${n}개${a.names ? ' 이상' : ''}에 나온 동네` : '최근 4주 AI 답에 나오지 않은 동네'}</span><a href="${view.GENRANK}/${a.slug ? `e/${encodeURIComponent(a.slug)}` : 'c/places-realestate'}" target="_blank" rel="noopener">${view.week(top || data)}</a></span></p></div><div class="pic" id="pic">${view.picture(view.alone(a))}</div></div></section>
 <section class="answer pad"><div class="in"><p class="live" id="live" role="status"></p><div id="area">${view.areaNow(data, a, root)}</div></div></section>
 <section class="open pad"><div class="in"><h2>새 청약을 내 달력으로</h2><p class="detail">한 번 받아 두면 ${esc(a.name)}에 새 청약이 나올 때 달력에 들어옵니다.</p><p class="sub"><a href="${esc(feed.replace(/^https?/, 'webcal'))}">아이폰·맥 달력</a><a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(feed.replace(/^https?/, 'webcal'))}" target="_blank" rel="noopener">구글 캘린더(PC)</a></p></div></section>
 <section class="open pad"><div class="in" id="past">${view.areaPast(data, a)}</div></section>
-${said.length ? `<section class="open pad"><div class="in said"><h2>AI가 ${josa(a.name, '을', '를')} 말한 질문</h2><ul>${said.map(({ q, n: k }) => `<li><strong>${k}번</strong><a href="${root}q/${q.id}/">${esc(q.text)}</a></li>`).join('')}</ul></div></section>` : ''}</main>
+${a.names?.length ? `<section class="open pad"><div class="in"><h2>AI가 말한 이름</h2><p class="detail">최근 4주 AI 답 ${data.questions.reduce((s, q) => s + q.trials, 0)}개에 나온 횟수</p><p class="called">${a.names.map(([name, slug, k]) => `<a href="${view.source({ slug })}" target="_blank" rel="noopener"><span>${esc(name)}</span><b>${k}번</b></a>`).join('')}</p></div></section>
+` : ''}${said.length ? `<section class="open pad"><div class="in said"><h2>AI가 ${josa(a.name, '을', '를')} 말한 질문</h2><ul>${said.map(({ q, n: k }) => `<li><strong>${k}번</strong><a href="${root}q/${q.id}/">${esc(q.text)}</a></li>`).join('')}</ul></div></section>` : ''}</main>
 <footer class="note pad"><div class="in">${view.footer(data)}</div></footer>` });
 };
+// 지도만 따로 보내는 화면
+export const mapPage = (data) => page({ path: 'map/', id: 'map', data: { ...light(data), areas: {}, questions: data.questions.map((q) => ({ ...q, areas: [], near: q.pick === 'all' ? q.near : [] })) }, title: `${view.mapTitle(data).join(' ')} | ${NAME}`,
+  desc: `서울·경기·인천 시·군·구 ${data.towns.length}곳에서 AI가 많이 말한 동네와 지금 청약이 남은 동네를 한 장에 겹쳐 봅니다. GenRank.com의 최근 4주 AI 답과 청약홈·LH 공고로 그렸습니다. ${view.md(data.checked)} 확인.`,
+  body: `<main><section class="hero pad"><div class="in one">${header(data)}<h1>AI가 말한 동네,<br>현수막 걸린 동네</h1><p class="live" id="live" role="status"></p></div></section>
+${mapPart(data)}
+<section class="open pad"><div class="in"><p class="go"><a href="${root}">AI가 많이 말한 동네부터 보기</a></p></div></section></main>
+<footer class="note pad"><div class="in">${view.footer(data)}</div></footer>` });
 // 현수막 보내기: 주소에 아무것도 없으면 바로 다음에 마감하는 청약으로 써 보게 한다
 export const hangPage = (data) => {
   const v = view.sample(data), found = view.facts(data);
@@ -75,7 +88,7 @@ export const minePage = (data) => page({ path: 'mine/', id: 'mine', script: 'min
 <footer class="note pad"><div class="in">${view.footer(data)}</div></footer>` });
 const ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#f0653a" d="M0 0h32v32H0z"/><path fill="#fbf6ea" d="M8 5h16v27H8z"/><path fill="#1d2240" d="M8 5h16v2H8z"/><path fill="#ffd51f" stroke="#1d2240" d="M6 12h20v9H6z"/></svg>\n';
 
-export const load = () => { const data = model({ genrank: read('data/genrank.json'), notices: read('data/notices.json'), questions: read('config/questions.json'), areas: read('config/areas.json') }); return { ...data, today: data.checked }; };
+export const load = () => { const data = model({ genrank: read('data/genrank.json'), notices: read('data/notices.json'), questions: read('config/questions.json'), areas: read('config/areas.json'), towns: read('config/towns.json') }); return { ...data, today: data.checked }; };
 export const build = () => {
   const data = load();
   fs.rmSync(at('dist'), { recursive: true, force: true });
@@ -86,6 +99,7 @@ export const build = () => {
   for (const v of [...Object.values(data.areas).flatMap((a) => a.items), ...data.questions.flatMap((q) => q.near)]) write(view.icsPath(v), ics([v], data.checked));
   pages['hang/index.html'] = hangPage(data);
   pages['mine/index.html'] = minePage(data);
+  pages['map/index.html'] = mapPage(data);
   write('data.json', JSON.stringify({ ...data, dropped: undefined }));
   pages['404.html'] = page({ path: '404.html', id: 'home', index: false, title: `없는 주소 | ${NAME}`, desc: '찾는 화면이 없습니다.', body: `<main><section class="hero pad"><div class="in">${header(data)}<div class="txt"><h1>여기엔 동네가<br>없습니다</h1><p class="q"><a href="${root}">AI가 말한 동네 보러 가기</a></p></div></div></section></main>` });
   for (const [p, v] of Object.entries(pages)) write(p, v);

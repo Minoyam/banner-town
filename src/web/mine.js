@@ -37,6 +37,9 @@ const hang = (value) => {
   if (names.length) { say($('live'), ''); paint(); scrollTo({ top: 0 }); } else say($('live'), '서울·경기·인천 동네 이름을 찾지 못했습니다. 예: 노원구, 과천시');
 };
 const start = () => {
+  let given = ''; // 첫 화면에서 넣은 글
+  try { given = sessionStorage.getItem('given') || ''; sessionStorage.removeItem('given'); } catch { /* 저장을 막아 둔 기기 */ }
+  if (given) { hang(given); if (names.length) return; }
   const asked = decodeURIComponent(new URLSearchParams(location.hash.slice(1)).get('a') || '').split(',').filter((n) => my.inside(n, []) && my.regionOf(n)).slice(0, LIMIT);
   names = asked.length ? asked : saved.names;
   if (names.length) paint(); else form(true);

@@ -12,7 +12,7 @@ if (!chrome) throw new Error('크롬을 찾지 못함. CHROME 에 경로를 적�
 const dist = fileURLToPath(new URL('../dist/', import.meta.url)), data = load(), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banner-og-'));
 const css = pathToFileURL(path.join(dist, 'assets/style.css')).href;
 const card = (title, line, art) => `<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><link rel="stylesheet" href="${css}"><style>body{width:1200px;height:630px;overflow:hidden;background:var(--sky)}main{display:grid;grid-template-columns:520px 1fr;height:572px}div{align-self:center;padding-left:56px}h1{font-size:66px;margin:0 0 24px}p{font-size:30px;font-weight:800;margin:0;line-height:1.4}section{align-self:end;padding-right:40px}footer{height:58px;background:var(--ink);color:#fff;font-size:22px;padding:12px 56px;display:flex;justify-content:space-between}</style><body><main><div><h1>${title}</h1><p>${line}</p></div><section>${art}</section></main><footer><b>${NAME}</b><span>출처: GenRank.com ${view.md(data.week)} 주 · 청약 ${view.md(data.checked)} 확인</span></footer></body></html>`;
-const jobs = [], { esc } = view, found = view.facts(data);
+const jobs = [], { esc } = view, found = view.facts(data), root = '/';
 const add = (id, ...a) => jobs.push({ id, html: card(...a) });
 const first = Math.max(0, data.questions.findIndex((q) => q.areas.some(({ page }) => data.areas[page].items.length)));
 data.questions.forEach((q, i) => {
@@ -23,6 +23,7 @@ data.questions.forEach((q, i) => {
 });
 for (const a of Object.values(data.areas)) add(`area-${a.page}`, `${esc(a.name)},<br>지금 청약<br>있나요?`, a.items.length ? `청약 ${a.items.length}건 남음` : '지금은 0건', view.picture(view.alone(a)));
 add('mine', '내 AI 답에도<br>현수막이<br>걸릴까?', '받은 답을<br>붙여 넣어 보세요', view.picture(view.towers(data, data.questions[first])));
+jobs.push({ id: 'map', html: `<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><link rel="stylesheet" href="${css}"><style>body{width:1200px;height:630px;overflow:hidden;background:var(--night);color:#fff}h1{font-size:48px;margin:30px 44px}main{position:absolute;inset:26px 44px 76px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end}.say,.under{display:none!important}.map{--tall:60px;gap:6px;margin:0}footer{position:absolute;bottom:0;width:1200px;height:50px;background:var(--ink);font-size:20px;padding:10px 44px;display:flex;justify-content:space-between}</style><body><h1>${view.mapTitle(data).join('<br>')}</h1><main>${view.map(data, root)}</main><footer><b>${NAME}</b><span>출처: GenRank.com ${view.md(data.week)} 주 · 청약 ${view.md(data.checked)} 확인</span></footer></body></html>` });
 // 어느 청약을 보내도 같은 그림이 붙으므로 동네와 날짜를 적지 않는다
 add('hang', '현수막이<br>도착했어요', '눌러서<br>펼쳐 보세요', hung('여기 어때?', '어느 동네일까요', '청약 접수일이 적혀 있어요'));
 fs.mkdirSync(path.join(dist, 'og'), { recursive: true });

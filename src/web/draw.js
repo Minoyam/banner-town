@@ -3,8 +3,8 @@ import { esc, short, state } from './text.js';
 
 const BASE = 306; // 땅
 const TOWER = 88, SIDE = 18, STEP = 117;
-const FLOORS = 102, FOOT = 12; // 창문 여섯 줄이 들어가는 높이와 그 아래 여백
-const BANNER = BASE - FOOT - FLOORS - 56; // 현수막은 창문 바로 위에 건다
+const FLOORS = 92, FOOT = 12; // 창문 여섯 줄이 들어가는 높이와 그 아래 여백
+const BANNER = BASE - FOOT - FLOORS - 61; // 현수막은 창문 바로 위에 건다
 
 const rect = (x, y, w, h, fill, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${more}/>`;
 const text = (x, y, size, body, more = '') => `<text x="${x}" y="${y}" font-size="${size}"${more}>${body}</text>`;
@@ -34,11 +34,11 @@ const tower = ({ area, n, said }, x, height) => {
 const FAR = '<path d="M0 306V210h34v-22h30v30h26v-62h22v70h30v-44h26v56h30v-90h24v76h34v-38h28v50h28v-76h26v44h22V306z" fill="var(--far)"/>';
 export const street = (list, label) => {
   const top = Math.max(...list.map((v) => v.n)), low = Math.min(...list.map((v) => v.n));
-  const height = (n) => Math.round(258 + 36 * (top === low ? 1 : (n - low) / (top - low)));
+  const height = (n) => Math.round(248 + 26 * (top === low ? 1 : (n - low) / (top - low)));
   const wide = list.length > 3 ? 10 + STEP * list.length : 360; // 세 채가 넘으면 옆으로 이어지는 거리가 된다
   const towers = list.map((v, i) => `<g data-a="${i}">${tower(v, list.length === 1 ? 136 : (wide - STEP * list.length) / 2 + 5 + STEP * i, height(v.n))}</g>`).join('');
   const far = Array.from({ length: Math.ceil(wide / 360) }, (_, i) => `<g transform="translate(${i * 360})">${FAR}</g>`).join('');
-  return `<svg viewBox="0 4 ${wide} 302" style="--wide:${(wide / 360 * (list.length > 3 ? .9 : 1)).toFixed(3)}" role="img" aria-label="${esc(label)}">${far}<g font-weight="800" letter-spacing="-.5" text-anchor="middle" fill="var(--ink)">${towers}</g></svg>`;
+  return `<svg viewBox="0 30 ${wide} 276" style="--wide:${(wide / 360 * (list.length > 3 ? .9 : 1)).toFixed(3)}" role="img" aria-label="${esc(label)}">${far}<g font-weight="800" letter-spacing="-.5" text-anchor="middle" fill="var(--ink)">${towers}</g></svg>`;
 };
 
 // 보내는 현수막: 건물 한 채에 크게 건다. 문구는 보낸 사람이 쓴 글이라 기기 글꼴로 그린다.

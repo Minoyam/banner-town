@@ -4,7 +4,7 @@ import { saysDate } from './web/dates.js';
 export { saysDate };
 const BASE = 'https://www.genrank.com/api/v2';
 
-export const FORMAT = 3; // 저장하는 모양이 바뀌면 올린다. 옛 모양이면 같은 주라도 다시 받는다
+export const FORMAT = 4; // 저장하는 모양이 바뀌면 올린다. 옛 모양이면 같은 주라도 다시 받는다
 export const summarize = (r) => {
   const cells = r.cells_4w?.cells || [];
   const answers = (r.responses || []).filter((a) => a.status === 'ok' && a.week_start === r.week_start);
@@ -24,7 +24,7 @@ export const summarize = (r) => {
   const known = new Map((r.entities || []).map((e) => [e.id, e]));
   const areas = [...count].filter(([id]) => known.has(id))
     .sort((a, b) => b[1] - a[1] || mean(a[0]) - mean(b[0])) // 많이 나온 순서. 같으면 답에서 앞에 나온 쪽
-    .slice(0, 20).map(([id, n]) => [known.get(id).name, known.get(id).slug, n, order.map((m) => each.get(id).get(m) || 0)]);
+    .map(([id, n]) => [known.get(id).name, known.get(id).slug, n, order.map((m) => each.get(id).get(m) || 0)]);
   // AI 마다: 4주 동안 물은 횟수, 이번 주 답에 청약이라는 말(talk)과 접수일(dated)이 있는지. 1, 0, 답이 없으면 null
   const ai = order.map((m) => { const a = answers.find((v) => v.model_id === m); return { name: label.get(m) || m, trials: trials.get(m) || 0, talk: a ? Number(/청약/.test(a.response_text)) : null, dated: a ? Number(saysDate(a.response_text, r.week_start)) : null }; });
   return { week: r.week_start, trials: [...trials.values()].reduce((a, b) => a + b, 0), answers: answers.length, talk: answers.filter((a) => /청약/.test(a.response_text)).length, dated: answers.filter((a) => saysDate(a.response_text, r.week_start)).length, ai, areas };

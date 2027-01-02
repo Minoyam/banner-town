@@ -2,6 +2,7 @@
 import * as view from './view.js';
 import { get, say } from './live.js';
 import * as my from './my.js';
+import { findPlaces } from './places.js';
 
 document.documentElement.classList.add('js-on');
 const $ = (id) => document.getElementById(id), root = document.body.dataset.root;
@@ -9,6 +10,7 @@ const kst = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const open = (raw) => view.freshen(raw, kst() > raw.checked ? kst() : raw.checked);
 const mine = my.load();
 let raw = JSON.parse($('data').textContent), data = open(raw), draw;
+const drawMap = () => { if ($('towns')) $('towns').innerHTML = view.map(data, root); };
 
 if ($('ask')) {
   let qi = Math.max(0, data.questions.findIndex((q) => q.id === document.body.dataset.q)), ai;
@@ -26,10 +28,10 @@ if ($('ask')) {
     $('pic').innerHTML = view.picture(view.towers(data, q));
     $('cites').innerHTML = view.cites(data, q);
     $('near').innerHTML = view.nearList(data, q, root);
-    if (!mine.names.length) $('today').innerHTML = view.todayLine(data, root);
+    if (!mine.names.length) $('today').innerHTML = view.todayLine(data);
     $('foot').innerHTML = view.footer(data, q.skipped);
   };
-  draw = () => { drawQuestion(); $('night').innerHTML = view.dark(data, root); };
+  draw = () => { drawQuestion(); drawMap(); $('night').innerHTML = view.dark(data, root); };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('#ask [data-q],[data-a]');
     if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -42,7 +44,17 @@ if ($('ask')) {
       $(`q-${q.id}`).focus({ preventScroll: true });
     } else { ai = +b.dataset.a; drawArea(); $(`a-${ai}`).focus({ preventScroll: true }); }
   });
-} else {
+  // 첫 화면에서 바로 넣기. 글은 이 탭에만 잠깐 두고, 다음 화면이 읽은 뒤 지운다
+  const give = $('give'), given = $('given');
+  give.onsubmit = (e) => {
+    e.preventDefault();
+    const names = [...new Set(findPlaces(given.value).map((p) => p.name))];
+    if (!names.length) { say($('told'), given.value.trim() ? '서울·경기·인천 동네 이름을 찾지 못했습니다. 예: 노원구, 과천시' : '동네 이름이나 AI에게 받은 답을 넣어 주세요.'); given.focus(); return; }
+    try { sessionStorage.setItem('given', given.value); } catch { /* 저장을 막아 둔 기기에서는 동네 이름만 넘긴다 */ }
+    location.href = `${root}mine/#a=${names.slice(0, 9).map(encodeURIComponent).join(',')}`;
+  };
+  given.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); give.requestSubmit(); } };
+} else if ($('area')) {
   const page = Object.keys(data.areas)[0];
   draw = () => {
     const a = data.areas[page];
@@ -51,11 +63,16 @@ if ($('ask')) {
     $('past').innerHTML = view.areaPast(data, a);
     document.title = document.title.replace(/^[^|]*/, `${view.areaTitle(a)} `);
   };
-}
+} else draw = drawMap;
 draw();
+document.addEventListener('click', async (e) => {
+  if (e.target.id !== 'send-map') return;
+  const url = `${location.origin}${root}map/`;
+  try { if (navigator.share) await navigator.share({ title: view.mapTitle(data).join(' '), url }); else { await navigator.clipboard.writeText(url); say($('sent-map'), '주소를 복사했습니다.'); } } catch (err) { if (err.name !== 'AbortError') say($('sent-map'), url); }
+});
 
 // 화면을 열어 둔 사이에 새 자료가 나왔는지 본다. 늦거나 받지 못하면 언제 자료를 보고 있는지 알린다.
-const part = (all) => $('ask') ? all : { ...all, questions: [], areas: Object.fromEntries(Object.keys(raw.areas).filter((k) => all.areas[k]).map((k) => [k, all.areas[k]])) };
+const part = (all) => !$('area') ? all : { ...all, questions: [], areas: Object.fromEntries(Object.keys(raw.areas).filter((k) => all.areas[k]).map((k) => [k, all.areas[k]])) };
 const check = async () => {
   say($('live'), '');
   try {

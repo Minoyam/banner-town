@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { saysDate, summarize, readGenrank, FORMAT } from '../src/genrank.mjs';
 import { normalize } from '../src/notices.mjs';
 import { remember, model, rule, areaNotices } from '../src/model.mjs';
-import { most, freshen, areaNow, areaPast, areaTitle, picture, facts, dark, towers, stage, sample, board } from '../src/web/view.js';
+import { most, freshen, areaNow, areaPast, areaTitle, picture, facts, spread, map, mapTitle, todayLine, dark, towers, stage, sample, board } from '../src/web/view.js';
+import { townOf, mentions } from '../src/towns.mjs';
 import { findPlaces } from '../src/web/places.js';
 import { match } from '../src/web/my.js';
 import { ics } from '../src/ics.mjs';
@@ -136,7 +137,7 @@ test('달력 파일은 단계마다 일정을 만들고 줄 길이를 지킨다'
 const lights = (svg, on) => (svg.match(new RegExp(`fill="var\\(--${on ? 'lit' : 'off'}\\)"`, 'g')) || []).length;
 const lit = (dated = [0, 0]) => {
   const q = { week: '2026-12-27', trials: 8, answers: 2, dated: dated.filter(Boolean).length, ai: dated.map((d, i) => ({ name: `AI ${i}`, trials: 4, dated: d })), areas: [['노원구', '노원구', 5, [4, 1]], ['공덕', '공덕', 2, [0, 2]]] };
-  return freshen(model({ genrank: { week: '2026-12-27', questions: { q } }, notices: { checked: '2027-01-01', since: { 청약홈: '2026-10-01', LH: '2026-10-01' }, notices: list(notice()) }, questions: [{ id: 'a', label: '가', genrank: 'q', text: '?', pick: 'all' }], areas }), '2027-01-01');
+  return freshen(model({ genrank: { week: '2026-12-27', questions: { q } }, notices: { checked: '2027-01-01', since: { 청약홈: '2026-10-01', LH: '2026-10-01' }, notices: list(notice()) }, questions: [{ id: 'a', label: '가', genrank: 'q', text: '?', pick: 'all' }], areas: { ...areas, 마포구: { page: 'm' } }, towns: { 서울: [['노원구', ''], ['마포구', '강서구']] } }), '2027-01-01');
 };
 test('불 켜진 창문 수는 그 동네를 말한 AI 답의 수와 같다', () => {
   const m = lit(), svg = picture(towers(m, m.questions[0]));
@@ -147,8 +148,8 @@ test('접수일을 말한 답만 아파트 창문에 불이 켜지고, 답이 �
   const h = dark(lit([1, null]), '/'); assert.equal(h.match(/class="w on"/g).length, 1); assert.equal(h.match(/class="w no"/g).length, 1);
 });
 test('찾은 사실은 연 날짜에 맞게 다시 센다', () => {
-  const f = facts(lit()); assert.deepEqual([f.answers, f.dated, f.places.length, f.open, f.near, f.outside], [2, 0, 2, 1, 1, 0]);
-  const late = facts(freshen(lit(), '2027-01-08')); assert.deepEqual([late.open, late.near, late.outside], [0, 0, 0]);
+  const f = facts(lit()); assert.deepEqual([f.answers, f.dated, f.near], [2, 0, 1]);
+  assert.equal(facts(freshen(lit(), '2027-01-08')).near, 0);
 });
 test('보내는 현수막의 문구는 글자로만 넣는다', () => {
   const m = lit(), svg = stage(sample(m), '<img src=x onerror=1>'); assert.ok(!svg.includes('<img')); assert.match(svg, /&lt;img/); assert.match(svg, /노원구 상계동/);
@@ -174,4 +175,30 @@ test('게시대는 접수 중이면 노랑, 오늘 끝나면 오늘 마감, 새 
   const v = { id: 'x', name: '이름', spot: '경기 수원시 권선구 당수동', kind: '임대', source: 'LH', url: 'https://example.com', on: '2027-01-04', start: '2027-01-03', end: '2027-01-05', stages: [{ label: '접수', start: '2027-01-03', end: '2027-01-05' }] };
   const last = board('t', [v], '2027-01-05', '/'); assert.match(last, /class="bn now"/); assert.match(last, /수원시 당수동/); assert.match(last, /오늘 마감<\/strong>/); assert.match(last, /<em>새로<\/em>/);
   const early = board('t', [{ ...v, on: '2026-12-20' }], '2027-01-01', '/'); assert.ok(!/class="bn now"/.test(early)); assert.ok(!early.includes('<em>')); assert.match(early, /1월 3–5일/);
+});
+
+// 지도: 서울·경기·인천의 시·군·구
+const real = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')), zones = real('config/towns.json'), all = Object.values(zones).flat(2).filter(Boolean);
+test('지도에는 서울 25곳, 경기 31곳, 인천 11곳이 한 번씩 있고 모두 주소 규칙이 있다', () => {
+  const rules = real('config/areas.json'), of = (r) => all.filter((n) => rule(n, rules).region === r).length;
+  assert.deepEqual([of('서울'), of('경기'), of('인천')], [25, 31, 11]); assert.equal(new Set(all).size, 67); assert.ok(all.every((n) => rules[n]));
+  for (const rows of Object.values(zones)) assert.ok(rows.every((r) => r.length === 7));
+  const hit = (n, s) => rule(n, rules).find.test(`\n${s}`);
+  assert.ok(hit('인천 검단구', '인천광역시 서구 불로동 1')); assert.ok(!hit('인천 서해구', '인천광역시 서구 불로동 1')); assert.ok(hit('인천 서해구', '인천광역시 서구 청라동 1'));
+  assert.ok(hit('인천 영종구', '인천광역시 중구 운남동 1')); assert.ok(!hit('인천 제물포구', '인천광역시 중구 운남동 1')); assert.ok(hit('인천 제물포구', '인천광역시 동구 송림동 1'));
+  assert.ok(!hit('경기 광주시', '광주광역시 북구 1')); assert.ok(!hit('양주시', '경기도 남양주시 1')); assert.equal(rule('경기 과천시', rules).page, 'gwacheon-si'); assert.notEqual(rule('대구 중구', rules)?.page, 'jung-gu');
+});
+test('AI 가 말한 이름을 시·군·구로 묶고, 다른 지방과 애매한 이름은 세지 않는다', () => {
+  for (const [name, want] of [['공덕', '마포구'], ['금호동 (서울 성동구)', '성동구'], ['경기도 판교', '성남시'], ['하남시 미사강변도시', '하남시'], ['용인 수지', '용인시'], ['고양', '고양시'], ['광주 (경기도)', '경기 광주시'], ['인천 부평', '인천 부평구'], ['검단신도시', '인천 검단구'], ['산본', '군포시'], ['중구 (서울)', '중구'], ['대전 중구', null], ['부산광역시 강서구', null], ['광주 광산구 쌍암동', null], ['세종시', null], ['인천 서구', null], ['도쿄', null], ['경기도', null], ['서울', null]]) assert.equal(townOf(name, all), want, name);
+});
+test('시·군·구를 말한 답은 이름끼리 겹칠 수 있어 적게 잡은 수와 많게 잡은 수를 따로 센다', () => {
+  const m = mentions([{ id: 'a', ai: [{ trials: 4 }, { trials: 4 }], areas: [['관악구', '관악구', 5, [3, 2]], ['신림', '신림', 4, [2, 2]], ['봉천', '봉천', 1, [0, 1]]] }], ['관악구', '노원구']);
+  const g = m.get('관악구'); assert.deepEqual([g.n, g.most, g.slug], [5, 8, '관악구']); assert.deepEqual(g.asked, [{ q: 'a', n: 5, by: [3, 2] }]); assert.deepEqual(g.names.map((v) => v[2]), [5, 4, 1]); assert.equal(m.get('노원구').n, 0);
+});
+test('지도의 현수막은 남은 청약이 있는 곳에만 걸리고, 접수가 끝나면 걷힌다', () => {
+  const m = lit(), h = map(m, '/'); assert.equal((h.match(/class="has"/g) || []).length, 1); assert.match(h, /노원구, AI 답 8개 중 5개 이상, 청약 1건/); assert.match(h, /강서구, AI 답 8개 중 0개, 청약 0건/);
+  const late = freshen(m, '2027-01-08'); assert.ok(!map(late, '/').includes('class="has"')); assert.match(mapTitle(late).join(' '), /없습니다/); assert.equal(spread(late).open.length, 0);
+});
+test('첫 화면의 한 줄은 새 공고나 마감이 없으면 다음 접수일을 알린다', () => {
+  assert.match(todayLine(lit()), /1월 5일 접수 시작 <b>1<\/b>/); assert.match(todayLine(freshen(lit(), '2027-01-04')), /내일 접수 시작/); assert.equal(todayLine(freshen(lit(), '2027-01-08')), '');
 });
