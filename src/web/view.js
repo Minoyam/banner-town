@@ -1,5 +1,5 @@
 // 화면 조각. 미리 만드는 쪽(build)과 브라우저(app, hang)가 같은 함수를 쓴다.
-import { esc, md, ymd, range, short as dots, state } from './text.js';
+import { esc, md, ymd, range, short as dots, state, tag, week as weekday } from './text.js';
 import { street, hung } from './draw.js';
 export { esc, md, range, state };
 
@@ -93,21 +93,34 @@ export const facts = (data) => {
 // 지도에서 찾은 사실. 드문 동네(rare)는 많게 잡아도 AI 답 열에 하나가 안 되는 시·군·구다
 export const spread = (data) => {
   const near = new Map(data.questions.find((q) => q.pick === 'all').near.map((v) => [v.id, v])), total = data.questions.reduce((s, q) => s + q.trials, 0);
-  const towns = data.towns.map((t) => ({ ...t, items: t.ids.filter((id) => near.has(id)).length })), open = towns.filter((t) => t.items);
-  return { towns, total, few: Math.ceil(total / 10), open, rare: open.filter((t) => t.most < total / 10), top: Math.max(1, ...towns.map((t) => t.n)), lost: [...near.values()].filter((v) => v.lost).length };
+  const towns = data.towns.map((t) => ({ ...t, list: t.ids.map((id) => near.get(id)).filter(Boolean).sort(soon), rare: t.most < total / 10 })), open = towns.filter((t) => t.list.length);
+  return { towns, total, few: Math.ceil(total / 10), open, rare: open.filter((t) => t.rare), lost: [...near.values()].filter((v) => v.lost).length };
 };
-export const mapTitle = (data) => { const f = spread(data); return !f.open.length ? ['지금 청약이 남은', '시·군·구가 없습니다'] : f.rare.length ? [`청약이 남은 ${f.open.length}곳 중 ${f.rare.length}곳은`, 'AI가 거의 말하지 않은 동네'] : [`서울·경기·인천에서`, `청약이 남은 곳은 ${f.open.length}곳`]; };
+export const mapTitle = (data, mark = (s) => s) => { const f = spread(data); return !f.open.length ? ['지금 청약이 남은', '시·군·구가 없습니다'] : f.rare.length ? [`청약이 남은 ${f.open.length}곳 중 ${mark(`${f.rare.length}곳`)}은`, 'AI가 거의 말하지 않은 동네'] : ['서울·경기·인천에서', `청약이 남은 곳은 ${f.open.length}곳`]; };
+// 오늘부터 31일. 날마다 접수 기간인 시·군·구가 몇 곳인지 센다
+export const covers = (v, d) => v.stages.some((s) => s.start <= d && s.end >= d);
+export const days = (data) => {
+  const { open } = spread(data), last = open.flatMap((t) => t.list.map((v) => v.end)).sort().pop() || '';
+  return Array.from({ length: 31 }, (_, i) => before(data.today, -i)).filter((d) => d <= last).map((d) => ({ d, towns: open.filter((t) => t.list.some((v) => covers(v, d))).map((t) => t.page) }));
+};
+export const dayLine = (data, v) => v ? `${md(v.d)} ${weekday(v.d)}요일 <b>${v.towns.length}곳</b>` : `남은 청약 모두 <b>${spread(data).open.length}곳</b>`;
+// 날짜를 밀면 그날 접수하는 곳에만 현수막이 걸린다. 첫 칸은 모두, 다음 칸부터 오늘이다
+const rope = (data) => { const all = days(data); if (!all.length) return ''; const top = Math.max(1, ...all.map((v) => v.towns.length));
+  const bar = (n, label) => `<i style="--h:${(n / top).toFixed(2)}"${label ? ` data-l="${label}"` : ''}></i>`;
+  return `<div class="when js" id="when"><p id="that" aria-live="polite">${dayLine(data)}</p><div class="rope" style="--n:${all.length + 1}">${bar(0, '모두')}${all.map(({ d, towns }, i) => bar(towns.length, i > 1 && weekday(d) === '월' ? d.split('-').slice(1).map(Number).join('.') : '')).join('')}<b id="knob"></b><input type="range" id="day" min="0" max="${all.length}" value="0" aria-label="접수하는 날 고르기" aria-valuetext="모두"></div></div>`;
+};
+// 한 곳에 공고가 여럿이면 고른 날에 접수하는 공고의 날짜를 적는다
+export const cloth = (t, today, d) => tag(t.list.find((v) => d && covers(v, d)) || t.list[0], today);
 export const brief = (name) => { const n = name.split(' ').pop(); return n.length > 2 ? n.slice(0, -1) : n; };
-// 작은 아파트 한 채가 시·군·구 하나. 창문은 AI 가 많이 말할수록 켜지고, 청약이 남았으면 현수막이 걸린다
-const house = (t, f, root) => `<a href="${root}area/${t.page}/" style="grid-area:${t.y}/${t.x};--n:${t.n ? Math.ceil(5 * t.n / f.top) : 0}"${t.items ? ' class="has"' : ''} aria-label="${esc(t.name)}, AI 답 ${f.total}개 중 ${t.n ? `${t.n}개 이상` : '0개'}, 청약 ${t.items}건"><strong>${esc(brief(t.name))}</strong>${t.items ? `<em>${t.items}건</em>` : ''}<i></i></a>`;
+// 작은 아파트 한 채가 시·군·구 하나. 청약이 남았으면 접수일을 적은 현수막이 걸리고, AI 가 거의 말하지 않은 곳은 주황 건물이다
+const house = (t, f, root, today) => { const k = t.list.length;
+  return `<a href="${root}area/${t.page}/" data-t="${t.page}" style="grid-area:${t.y}/${t.x}"${k ? ` class="has${t.rare ? ' rare' : ''}${k > 1 ? ' two' : ''}"` : ''} aria-label="${esc(t.name)}, 청약 ${k}건${k ? `, 접수 ${[...new Set(t.list.map(range))].join(', ')}` : ''}, AI 답 ${f.total}개 중 ${t.n ? `${t.n}개 이상` : '0개'}${k && t.rare ? ', AI가 거의 말하지 않은 동네' : ''}"><strong>${esc(brief(t.name))}</strong>${k ? `<em>${cloth(t, today)}</em>` : ''}</a>`; };
 export const map = (data, root) => {
-  const f = spread(data), part = (zone, label) => `<nav class="map" aria-label="${zone} 시·군·구 고르기">${label}${f.towns.filter((t) => t.zone === zone).map((t) => house(t, f, root)).join('')}</nav>`;
-  return `<div class="say"><h2>${mapTitle(data).join('<br>')}</h2><p>창문은 AI가 많이 말할수록 켜집니다.${f.rare.length ? ` 거의 말하지 않음은 AI 답 ${f.total}개 중 ${f.few}개 미만.` : ''} ${out(`${GENRANK}/c/places-realestate`, `출처: ${week(data)}`)}</p></div>
-${part('서울', '<b style="grid-area:1/1/2/4">서울</b>')}${part('경기·인천', '<b style="grid-area:1/1/2/3">경기·인천</b><span style="grid-area:3/4/5/6">서울</span>')}<div class="under"><p class="tell-it js"><button type="button" id="send-map">이 지도 보내기</button><span id="sent-map" role="status"></span></p>${f.lost ? `<p>동네를 확인하지 못한 공고 ${f.lost}건은 지도에 없음</p>` : ''}</div>`;
+  const f = spread(data), part = (zone, label) => `<nav class="map" aria-label="${zone} 시·군·구 고르기">${label}${f.towns.filter((t) => t.zone === zone).map((t) => house(t, f, root, data.today)).join('')}</nav>`;
+  return `<div class="say"><h2>${mapTitle(data, (s) => `<mark>${s}</mark>`).join('<br>')}</h2><p>${f.rare.length ? `<span>최근 4주 AI 답 ${f.total}개 중 ${f.few}개 미만</span>` : ''}${out(`${GENRANK}/c/places-realestate`, `출처: ${week(data)}`)}</p><noscript><p>날짜 고르기는 자바스크립트를 켜야 쓸 수 있습니다.</p></noscript></div>
+${rope(data)}${part('서울', '<b style="grid-area:1/1/2/4">서울</b>')}${part('경기·인천', '<b style="grid-area:1/1/2/3">경기·인천</b><span style="grid-area:3/4/5/6">서울</span>')}<div class="under"><p class="tell-it js"><button type="button" id="send-map">이 지도 보내기</button><span id="sent-map" role="status"></span></p>${f.lost ? `<p>동네를 확인하지 못한 공고 ${f.lost}건은 지도에 없음</p>` : ''}</div>`;
 };
-export const question = (data, q) => { const f = facts(data);
-  return `${out(`${GENRANK}/q/${q.slug}`, `<span>“${esc(q.text)}”</span><small>${week(q)}</small>`, ' class="from"')}<a class="fact" href="#dark">AI 답 ${f.answers}개 중 접수일을 알려 준 답 <b>${f.dated}개</b></a>`;
-};
+export const question = (data, q) => out(`${GENRANK}/q/${q.slug}`, `<span>“${esc(q.text)}”</span><small>${week(q)}</small>`, ' class="from"');
 const pane = (m) => m.dated == null ? '<i class="w no"><span>답 없음</span></i>' : m.dated ? '<i class="w on"><span>접수일 있음</span></i>' : m.talk ? '<i class="w dim"><span>청약만 말함</span></i>' : '<i class="w"><span>청약 말 없음</span></i>';
 export const dark = (data, root) => { const f = facts(data), ai = f.now[0]?.ai;
   const house = ai ? `<table class="house"><caption>이번 주 AI 답 ${f.answers}개가 청약과 접수일을 말했는지</caption><colgroup><col class="who"><col span="${f.now.length}"></colgroup><tbody>${ai.map((m, i) => `<tr><th scope="row">${esc(m.name)}</th>${f.now.map((q) => `<td>${pane(q.ai[i] || {})}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td></td>${f.now.map((q) => `<th scope="col">${out(`${GENRANK}/q/${q.slug}`, esc(q.label))}</th>`).join('')}</tr></tfoot></table>` : '';
@@ -138,4 +151,4 @@ export const everyItem = (data) => [...new Map([...data.questions.flatMap((q) =>
 export const sample = (data) => { const all = everyItem(data).sort(soon), next = new Date(Date.parse(data.today) + 864e5).toISOString().slice(0, 10); return all.find((v) => v.end > next) || all[0]; };
 export const stage = (v, line) => hung(line, place(v), `청약 접수 ${dots(v)}`);
 
-export const footer = (data, skipped = []) => `<p>${out(`${GENRANK}/c/places-realestate`, `출처: ${week(data)}`)}${data.failed.genrank ? ' (새 주 자료를 받지 못함)' : ''}</p><p>자격과 접수일은 공고문에서 확인하세요.</p><details><summary>자료 기준</summary><ul><li>GenRank.com API로 ${md(data.readAt)}에 받은 답입니다.</li><li>AI 서비스 6곳의 답에 많이 나온 순서이고, 살기 좋은 순위가 아닙니다.${skipped.length ? ` ${esc(skipped.join(', '))}은(는) 뺐습니다.` : ''}</li><li>지도의 창문은 그 시·군·구나 그 안의 동네를 말한 최근 4주 AI 답의 수입니다. 답 하나가 이름을 여럿 말했을 수 있어 적게 잡았습니다. ‘거의 말하지 않음’은 많게 잡아도 열에 하나가 안 되는 곳입니다.</li><li>청약·접수 같은 말 가까이에 날짜가 있으면 접수일을 알려 준 답으로 셉니다.</li><li>무순위, 오피스텔, 민간임대, SH 공고는 빠져 있습니다.</li><li>모집 중이거나 접수 예정인 공고만 셉니다. 청약홈은 ${ymd(data.since.청약홈)}, LH는 ${ymd(data.since.LH)} 이후 공고입니다. 마이홈은 따로 찾아 넣은 공고만 있습니다.</li><li>예비입주자는 빈집이 나오면 차례로 들어가는 대기자입니다.</li><li>위 기관이나 GenRank.com과 제휴하지 않았습니다.</li></ul></details>`;
+export const footer = (data, skipped = []) => `<p>${out(`${GENRANK}/c/places-realestate`, `출처: ${week(data)}`)}${data.failed.genrank ? ' (새 주 자료를 받지 못함)' : ''}</p><p>자격과 접수일은 공고문에서 확인하세요.</p><details><summary>자료 기준</summary><ul><li>GenRank.com API로 ${md(data.readAt)}에 받은 답입니다.</li><li>AI 서비스 6곳의 답에 많이 나온 순서이고, 살기 좋은 순위가 아닙니다.${skipped.length ? ` ${esc(skipped.join(', '))}은(는) 뺐습니다.` : ''}</li><li>‘AI가 거의 말하지 않은 동네’는 그 시·군·구나 그 안의 동네를 말한 최근 4주 AI 답이 많게 잡아도 열에 하나가 안 되는 곳입니다.</li><li>지도의 날짜는 접수 기간입니다. 주말과 공휴일에 접수를 쉬는지는 공고문에서 확인하세요.</li><li>청약·접수 같은 말 가까이에 날짜가 있으면 접수일을 알려 준 답으로 셉니다.</li><li>무순위, 오피스텔, 민간임대, SH 공고는 빠져 있습니다.</li><li>모집 중이거나 접수 예정인 공고만 셉니다. 청약홈은 ${ymd(data.since.청약홈)}, LH는 ${ymd(data.since.LH)} 이후 공고입니다. 마이홈은 따로 찾아 넣은 공고만 있습니다.</li><li>예비입주자는 빈집이 나오면 차례로 들어가는 대기자입니다.</li><li>위 기관이나 GenRank.com과 제휴하지 않았습니다.</li></ul></details>`;

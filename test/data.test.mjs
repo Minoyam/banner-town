@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { saysDate, summarize, readGenrank, FORMAT } from '../src/genrank.mjs';
 import { normalize } from '../src/notices.mjs';
 import { remember, model, rule, areaNotices } from '../src/model.mjs';
-import { most, freshen, areaNow, areaPast, areaTitle, picture, facts, spread, map, mapTitle, todayLine, dark, towers, stage, sample, board } from '../src/web/view.js';
+import { most, freshen, areaNow, areaPast, areaTitle, picture, facts, spread, map, mapTitle, days, dayLine, cloth, todayLine, dark, towers, stage, sample, board } from '../src/web/view.js';
 import { townOf, mentions } from '../src/towns.mjs';
+import { tag } from '../src/web/text.js';
 import { findPlaces } from '../src/web/places.js';
 import { match } from '../src/web/my.js';
 import { ics } from '../src/ics.mjs';
@@ -195,9 +196,17 @@ test('시·군·구를 말한 답은 이름끼리 겹칠 수 있어 적게 잡�
   const m = mentions([{ id: 'a', ai: [{ trials: 4 }, { trials: 4 }], areas: [['관악구', '관악구', 5, [3, 2]], ['신림', '신림', 4, [2, 2]], ['봉천', '봉천', 1, [0, 1]]] }], ['관악구', '노원구']);
   const g = m.get('관악구'); assert.deepEqual([g.n, g.most, g.slug], [5, 8, '관악구']); assert.deepEqual(g.asked, [{ q: 'a', n: 5, by: [3, 2] }]); assert.deepEqual(g.names.map((v) => v[2]), [5, 4, 1]); assert.equal(m.get('노원구').n, 0);
 });
-test('지도의 현수막은 남은 청약이 있는 곳에만 걸리고, 접수가 끝나면 걷힌다', () => {
-  const m = lit(), h = map(m, '/'); assert.equal((h.match(/class="has"/g) || []).length, 1); assert.match(h, /노원구, AI 답 8개 중 5개 이상, 청약 1건/); assert.match(h, /강서구, AI 답 8개 중 0개, 청약 0건/);
-  const late = freshen(m, '2027-01-08'); assert.ok(!map(late, '/').includes('class="has"')); assert.match(mapTitle(late).join(' '), /없습니다/); assert.equal(spread(late).open.length, 0);
+test('지도의 현수막은 남은 청약이 있는 곳에만 접수일과 함께 걸리고, 접수가 끝나면 걷힌다', () => {
+  const m = lit(), h = map(m, '/'), has = (s) => (s.match(/class="has/g) || []).length; assert.equal(has(h), 1); assert.match(h, /노원구, 청약 1건, 접수 1월 5–7일, AI 답 8개 중 5개 이상"><strong>노원<\/strong><em>1\.5–7<\/em>/); assert.match(h, /강서구, 청약 0건, AI 답 8개 중 0개"/);
+  const late = freshen(m, '2027-01-08'); assert.equal(has(map(late, '/')), 0); assert.ok(!map(late, '/').includes('id="day"')); assert.match(mapTitle(late).join(' '), /없습니다/); assert.equal(spread(late).open.length, 0);
+});
+test('날짜를 고르면 그날이 접수 기간인 곳만 센다. 접수 단계 사이에 빈 날은 세지 않는다', () => {
+  const d = days(lit()); assert.deepEqual(d.map((v) => [v.d.slice(8), v.towns.length]), [['01', 0], ['02', 0], ['03', 0], ['04', 0], ['05', 1], ['06', 0], ['07', 1]]);
+  const two = { list: ['05', '11'].map((x) => ({ start: `2027-01-${x}`, end: `2027-01-${x}`, stages: [{ start: `2027-01-${x}`, end: `2027-01-${x}` }] })) }; assert.deepEqual([cloth(two, '2027-01-02'), cloth(two, '2027-01-02', '2027-01-11')], ['1.5', '1.11']);
+  assert.match(dayLine(lit(), d[4]), /1월 5일 화요일 <b>1곳<\/b>/); assert.match(dayLine(lit()), /모두 <b>1곳<\/b>/); assert.deepEqual(days(freshen(lit(), '2027-01-08')), []);
+});
+test('지도의 작은 현수막은 접수 중이면 끝나는 날만, 아니면 기간을 적는다', () => {
+  const v = (start, end) => ({ start, end }); assert.deepEqual([tag(v('2026-11-30', '2027-03-31'), '2027-01-02'), tag(v('2027-01-05', '2027-01-05'), '2027-01-02'), tag(v('2027-01-04', '2027-01-06'), '2027-01-02'), tag(v('2027-01-30', '2027-02-02'), '2027-01-02')], ['~3.31', '1.5', '1.4–6', '1.30–2.2']);
 });
 test('첫 화면의 한 줄은 새 공고나 마감이 없으면 다음 접수일을 알린다', () => {
   assert.match(todayLine(lit()), /1월 5일 접수 시작 <b>1<\/b>/); assert.match(todayLine(freshen(lit(), '2027-01-04')), /내일 접수 시작/); assert.equal(todayLine(freshen(lit(), '2027-01-08')), '');

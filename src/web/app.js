@@ -10,7 +10,29 @@ const kst = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const open = (raw) => view.freshen(raw, kst() > raw.checked ? kst() : raw.checked);
 const mine = my.load();
 let raw = JSON.parse($('data').textContent), data = open(raw), draw;
-const drawMap = () => { if ($('towns')) $('towns').innerHTML = view.map(data, root); };
+// 지도의 날짜: 그날 접수하는 곳에만 현수막을 남기고 나머지는 걷는다. 고른 날짜는 자료가 바뀌어도 그대로 둔다
+let picked = location.hash.slice(1);
+const pickDay = () => {
+  const el = $('day'); if (!el) return;
+  const v = view.days(data)[el.value - 1], towns = new Map(view.spread(data).open.map((t) => [t.page, t]));
+  $('that').innerHTML = view.dayLine(data, v); el.setAttribute('aria-valuetext', $('that').textContent);
+  el.parentNode.style.setProperty('--at', el.value);
+  document.querySelectorAll('.rope i').forEach((b, i) => b.classList.toggle('on', !v || i === +el.value));
+  document.querySelectorAll('.map .has').forEach((a) => {
+    const off = !!v && !v.towns.includes(a.dataset.t);
+    a.classList.toggle('off', off);
+    a.dataset.say ||= a.getAttribute('aria-label'); a.setAttribute('aria-label', a.dataset.say + (off ? `, ${view.md(v.d)}은 접수 기간 아님` : ''));
+    a.querySelector('em').textContent = view.cloth(towns.get(a.dataset.t), data.today, v?.d);
+  });
+};
+const drawMap = () => {
+  if (!$('towns')) return;
+  $('towns').innerHTML = view.map(data, root);
+  if ($('day')) $('day').value = view.days(data).findIndex((v) => v.d === picked) + 1;
+  pickDay();
+};
+addEventListener('hashchange', () => { if (/^#\d{4}-\d\d-\d\d$/.test(location.hash)) { picked = location.hash.slice(1); drawMap(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'day') { picked = view.days(data)[e.target.value - 1]?.d || ''; pickDay(); } });
 
 if ($('ask')) {
   let qi = Math.max(0, data.questions.findIndex((q) => q.id === document.body.dataset.q)), ai;
@@ -41,9 +63,12 @@ if ($('ask')) {
       const q = data.questions[qi];
       history.replaceState(null, '', `${root}q/${q.id}/`);
       document.title = view.questionTitle(data, q);
-      $(`q-${q.id}`).focus({ preventScroll: true });
+      $('other').open = false; $('other').firstElementChild.focus({ preventScroll: true });
     } else { ai = +b.dataset.a; drawArea(); $(`a-${ai}`).focus({ preventScroll: true }); }
   });
+  const shut = (focus) => { if (!$('other').open) return; $('other').open = false; if (focus) $('other').firstElementChild.focus(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#other')) shut(); });
   // 첫 화면에서 바로 넣기. 글은 이 탭에만 잠깐 두고, 다음 화면이 읽은 뒤 지운다
   const give = $('give'), given = $('given');
   give.onsubmit = (e) => {
@@ -67,7 +92,7 @@ if ($('ask')) {
 draw();
 document.addEventListener('click', async (e) => {
   if (e.target.id !== 'send-map') return;
-  const url = `${location.origin}${root}map/`;
+  const day = view.days(data)[$('day')?.value - 1], url = `${location.origin}${root}map/${day ? `#${day.d}` : ''}`;
   try { if (navigator.share) await navigator.share({ title: view.mapTitle(data).join(' '), url }); else { await navigator.clipboard.writeText(url); say($('sent-map'), '주소를 복사했습니다.'); } } catch (err) { if (err.name !== 'AbortError') say($('sent-map'), url); }
 });
 

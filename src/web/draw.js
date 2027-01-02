@@ -4,7 +4,7 @@ import { esc, short, state } from './text.js';
 const BASE = 306; // 땅
 const TOWER = 88, SIDE = 18, STEP = 117;
 const FLOORS = 92, FOOT = 12; // 창문 여섯 줄이 들어가는 높이와 그 아래 여백
-const BANNER = BASE - FOOT - FLOORS - 61; // 현수막은 창문 바로 위에 건다
+const BANNER = BASE - FOOT - FLOORS - 74; // 현수막은 창문 바로 위에 건다
 
 const rect = (x, y, w, h, fill, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${more}/>`;
 const text = (x, y, size, body, more = '') => `<text x="${x}" y="${y}" font-size="${size}"${more}>${body}</text>`;
@@ -20,25 +20,25 @@ const floors = (x, said) => {
 };
 const cloth = (x, y, w, h, sag) => `M${x} ${y}q${w / 2} ${sag} ${w} 0v${h}q-${w / 2} ${sag} -${w} 0z`;
 const banner = (x, v) => {
-  const y = BANNER, mid = x + TOWER / 2, shape = cloth(x - 1, y + 3, TOWER + 2, 44, 7);
-  return `<path d="M${x + 2} ${y + 4}l-5-6M${x + TOWER - 2} ${y + 4}l7-6" stroke="var(--ink)" stroke-width="1.5"/><g class="cloth"><path d="${shape}" fill="var(--side)" transform="translate(3 4)"/><path d="${shape}" fill="var(--cloth)" stroke="var(--ink)" stroke-width="1.5"/>${text(mid, y + 25, 16, '청약 접수')}${text(mid, y + 43, short(v).length > 8 ? 14 : 17, short(v), ' fill="#a51414"')}</g>`;
+  const y = BANNER, mid = x + TOWER / 2, shape = cloth(x - 2, y + 3, TOWER + 4, 56, 7);
+  return `<path d="M${x + 2} ${y + 4}l-5-6M${x + TOWER - 2} ${y + 4}l7-6" stroke="var(--ink)" stroke-width="1.5"/><g class="cloth"><path d="${shape}" fill="var(--side)" transform="translate(3 4)"/><path d="${shape}" fill="var(--cloth)" stroke="var(--ink)" stroke-width="1.5"/>${text(mid, y + 28, 17, '청약 접수')}${text(mid, y + 51, short(v).length > 8 ? 16 : 21, short(v), ' fill="#a51414"')}</g>`;
 };
-const taken = (x) => rect(x + 5, BANNER + 2, TOWER - 10, 40, '#efe6d2', ' stroke="var(--side)" stroke-dasharray="3 4"') + text(x + TOWER / 2, BANNER + 27, 14, '접수 끝남', ' fill="#5b5039"');
+const taken = (x) => rect(x + 5, BANNER + 6, TOWER - 10, 48, '#efe6d2', ' stroke="var(--side)" stroke-dasharray="3 4"') + text(x + TOWER / 2, BANNER + 35, 14, '접수 끝남', ' fill="#5b5039"');
 
-const tower = ({ area, n, said }, x, height) => {
-  const y = BASE - height, mid = x + TOWER / 2, now = state(area), size = area.name.length > 5 ? 15 : area.name.length > 3 ? 21 : 26;
+const tower = ({ area, said }, x, height) => {
+  const y = BASE - height, mid = x + TOWER / 2, now = state(area), size = area.name.length > 5 ? 15 : area.name.length > 3 ? 22 : 28;
   return `<path d="M${x + TOWER} ${y}l${SIDE} 12V${BASE}h-${SIDE}z" fill="var(--side)"/>${rect(x, y, TOWER, height, 'var(--wall)')}${rect(x, y, TOWER, 7, 'var(--ink)')}`
-    + (n ? text(mid, y + 42, 28, `${n}번`) : '') + text(mid, y + 72, size, esc(area.name)) + floors(x, said)
+    + text(mid, y + 42, size, esc(area.name)) + floors(x, said)
     + (now === 'open' ? banner(x, area.items[0]) : now === 'closed' ? taken(x) : '');
 };
 const FAR = '<path d="M0 306V210h34v-22h30v30h26v-62h22v70h30v-44h26v56h30v-90h24v76h34v-38h28v50h28v-76h26v44h22V306z" fill="var(--far)"/>';
 export const street = (list, label) => {
   const top = Math.max(...list.map((v) => v.n)), low = Math.min(...list.map((v) => v.n));
-  const height = (n) => Math.round(248 + 26 * (top === low ? 1 : (n - low) / (top - low)));
+  const height = (n) => Math.round(238 + 24 * (top === low ? 1 : (n - low) / (top - low)));
   const wide = list.length > 3 ? 10 + STEP * list.length : 360; // 세 채가 넘으면 옆으로 이어지는 거리가 된다
   const towers = list.map((v, i) => `<g data-a="${i}">${tower(v, list.length === 1 ? 136 : (wide - STEP * list.length) / 2 + 5 + STEP * i, height(v.n))}</g>`).join('');
   const far = Array.from({ length: Math.ceil(wide / 360) }, (_, i) => `<g transform="translate(${i * 360})">${FAR}</g>`).join('');
-  return `<svg viewBox="0 30 ${wide} 276" style="--wide:${(wide / 360 * (list.length > 3 ? .9 : 1)).toFixed(3)}" role="img" aria-label="${esc(label)}">${far}<g font-weight="800" letter-spacing="-.5" text-anchor="middle" fill="var(--ink)">${towers}</g></svg>`;
+  return `<svg viewBox="0 38 ${wide} 268" style="--wide:${(wide / 360 * (list.length > 3 ? .9 : 1)).toFixed(3)}" role="img" aria-label="${esc(label)}">${far}<g font-weight="800" letter-spacing="-.5" text-anchor="middle" fill="var(--ink)">${towers}</g></svg>`;
 };
 
 // 보내는 현수막: 건물 한 채에 크게 건다. 문구는 보낸 사람이 쓴 글이라 기기 글꼴로 그린다.
